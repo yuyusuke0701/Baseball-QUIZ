@@ -48,6 +48,9 @@
             <div class="bg-white rounded-3xl p-6 shadow-xl text-center border-b-8 border-gray-200">
                 <p class="text-lg font-bold text-gray-700 mb-4">どの ルールに ちょうせん する？</p>
                 <div class="grid gap-4">
+                    <button onclick="initQuiz('beginner')" class="btn-push w-full py-5 bg-purple-500 border-b-8 border-purple-700 text-white rounded-2xl font-bold text-xl uppercase tracking-widest">
+                         ビギナー <p class="text-xs mt-1 opacity-90 font-bold">さいこう：<span id="best-beginner">0</span>点</p>
+                    </button>
                     <button onclick="initQuiz('batting')" class="btn-push w-full py-5 bg-orange-500 border-b-8 border-orange-700 text-white rounded-2xl font-bold text-xl uppercase tracking-widest">
                          だげき <p class="text-xs mt-1 opacity-90 font-bold">さいこう：<span id="best-batting">0</span>点</p>
                     </button>
@@ -64,10 +67,10 @@
                 <h3 class="text-center font-black text-gray-400 text-sm mb-3 italic">RANK TABLE</h3>
                 <div class="grid grid-cols-2 gap-y-2 text-xs font-bold text-gray-600 px-2">
                     <div class="flex items-center">🌱 ルーキー (0〜)</div>
-                    <div class="flex items-center">🥉 Cクラス (100〜)</div>
-                    <div class="flex items-center">🥈 Bクラス (200〜)</div>
-                    <div class="flex items-center">🥇 Aクラス (270〜)</div>
-                    <div class="flex items-center col-span-2 mt-1">👑 ルールマスター (300)</div>
+                    <div class="flex items-center">🥉 Cクラス (120〜)</div>
+                    <div class="flex items-center">🥈 Bクラス (240〜)</div>
+                    <div class="flex items-center">🥇 Aクラス (350〜)</div>
+                    <div class="flex items-center col-span-2 mt-1">👑 ルールマスター (400)</div>
                 </div>
             </div>
             <button onclick="resetScores()" class="w-full text-xs text-gray-400 font-bold underline">いまのユーザーの きろくを けす</button>
@@ -134,6 +137,28 @@
 
         // クイズデータ: ansImg プロパティで解説用画像を指定可能
         const quizData = {
+            beginner: [
+                { q: "1回の こうげきで、アウトが 何こ になったら こうたい？", c: ["3こ", "4こ"],
+                a: 0, e: "アウトが 3こ になったら こうげきと しゅびが いれかわるよ！", img: "", ansImg: "" },
+                { q: "ストライクが 何こ あつまると「三しん」で アウトになる？", c: ["3こ", "4こ"],
+                a: 0, e: "ストライクが 3こ たまると 三しん！バットを ふって 空ぶりしても、みのがしても 3こで アウトだよ。", img: "", ansImg: "" },
+                { q: "ボールが 何こ あつまると「フォアボール」で 1るいに 行ける？", c: ["3こ", "4こ"],
+                a: 1, e: "ボールが 4こ たまると フォアボール！1るいベースへ すすめるよ。", img: "", ansImg: "" },
+                { q: "バッターが 打ったあと、どの じゅんばんで ベースを まわる？", c: ["1るい → 2るい → 3るい → ホーム", "1るい → 3るい → 2るい → ホーム"],
+                a: 0, e: "ホームベースから スタートして、1るい → 2るい → 3るい → ホーム のじゅんばんで まわるよ！", img: "", ansImg: "" },
+                { q: "飛んだボールを 地面に おちる前に キャッチしたら どうなる？", c: ["バッターは アウト", "やりなおし"],
+                a: 0, e: "フライや ライナーを 地面につく前に とられたら、そのしゅんかんに バッターは アウトだよ！", img: "", ansImg: "" },
+                { q: "打ったボールが 1るい線や 3るい線の 外におちました。これは なんていう？", c: ["フェア", "ファール"],
+                a: 1, e: "ラインの 外におちたら「ファール」。ランナーは すすめないよ（2ストライク後の ファールは 三しんにならないよ）。", img: "", ansImg: "" },
+                { q: "ランナーが いないときに、1るいへ 走っている バッターを アウトにするには どうする？", c: ["1るいベースを ボールをもったまま ふむ（またはタッチする）", "ピッチャーに ボールを もどす"],
+                a: 0, e: "1るいへ 走るときは、ボールをもった やしゅが 1るいベースを ふめば フォースアウトに なるよ！", img: "", ansImg: "" },
+                { q: "すでに ベースの上に まっている ランナーを アウトにするには どうする？", c: ["ボールをもった やしゅが ランナーの 体に ふれる（タッチする）", "ベースを ボールで ふむ"],
+                a: 0, e: "ベースの上に いるときは、ボールをもった やしゅが ランナーに「タッチ」しないと アウトに ならないよ。", img: "", ansImg: "" },
+                { q: "3るいに ランナーが いるとき、ホームベースを ふんだら どうなる？", c: ["1てん はいる", "アウトになる"],
+                a: 0, e: "3るいから 1るい・2るい・3るいと ちゃんとした じゅんばんで ホームを ふめば 1てん はいるよ！", img: "", ansImg: "" },
+                { q: "野球は 1チーム 何人で まもる スポーツ？", c: ["9人", "11人"],
+                a: 0, e: "ピッチャー・キャッチャーと 内野・外野を あわせて 9人で まもるよ！", img: "", ansImg: "" }
+            ],
             batting: [
                 { q: "2ストライクから バントをしたけれど、ファールボールに なりました。どうなる？", c: ["ファールだから2ストライクのまま", "三しん（アウト）"], 
                 a: 1, e: "2ストライクのときに バントが ファールになると スリーバント(三しん)に なるよ。",  img: "https://github.com/yuyusuke0701/Baseball-QUIZ/raw/b23a83ecd583dbe657e7b9a99044c4e5ce9e47cb/AI01.png",ansImg: "" },
@@ -197,237 +222,4 @@
                 a: 0, e: "前の ランナーを おいこすのは ルールいはん。 おいこした 人が アウトだよ。", img: "https://github.com/yuyusuke0701/Baseball-QUIZ/raw/cb17febcda174b15ff13911ec752209b63c21193/baseball_082.jpg", ansImg: "" },
                 { q: "タッチアップは、がいやフライを やしゅ が 「さわった しゅんかん」に スタートして いい？", c: ["いい", "かんぜんにとってから"], 
                 a: 0, e: "ボールを つかんだ 後だけじゃなく、やしゅが ボールに 「さわった しゅんかん」から 走って(タッチアップして) いいんだ！", img: "", ansImg: "" },
-                { q: "ランナー1,2るいでバッターがないやフライを打ったら「インフィールドフライ！」と しんぱんが 言いました。ランナーは どうしたら いい？", c: ["いそいで つぎの るいに走る", "ベースにもどれるばしょでまつ"], 
-                a: 1, e: "フライを とられたら もどらないと いけないから ちゅういだよ。", img: "https://github.com/yuyusuke0701/Baseball-QUIZ/raw/cb17febcda174b15ff13911ec752209b63c21193/baseball_070.jpg", ansImg: "" },
-                { q: "「インフィールドフライ」のとき ランナーはタッチアップできる？", c: ["できる", "できない"], 
-                a: 0, e: "インフィールドフライはプレーがつづいている「ボールインプレ―」なので タッチアップできるよ！", img: "", ansImg: "" },
-                { q: "とうるいは、ピッチャーが足を上げたあと しか走ってはいけない？", c: ["かならず足を上げたあとに走る", "インプレー中ならいつでも走れる"], 
-                a: 1, e: "「ボールインプレ―」のときなら、いつでも つぎのるいを ねらっていいんだ！", img: "", ansImg: "" },
-                { q: "1アウトランナー3るいで バッターが がいやへ「ファールフライ」を打った。がいやはナイスキャッチ！タッチアップできる？", c: ["ファールでタッチアップはできない", "できる"], 
-                a: 1, e: "ファールでもタッチアップできるよ。がいやはとれるファールでも とらないほうがいいときがあるかも…", img: "", ansImg: "" },
-                { q: "2ベースヒットを打って、2るいについたけど、1るいベースを ふみわすれた！これはアウトに なる？", c: ["すぐ しんぱんからアウトといわれる", "あいてに気づかれて 1るいベースを ふまれたらアウト"], 
-                a: 1, e: "あいてに気づかれて 1るいベースを ふまれたら アウトになるよ。(だれも気づかなかったら セーフかも…)", img: "", ansImg: "" },
-                { q: "スライディングしたときに ベースがふっとんだ！ベースのところまでいってふまないと タッチアウトになる？", c: ["アウトになる", "ベースがあったばしょにいればいい"], 
-                a: 1, e: "ベースがあったばしょに立てばオッケーというルールだよ。ずれたベースをふんでいてもセーフだから、あせらなくていいよ！", img: "https://github.com/yuyusuke0701/Baseball-QUIZ/raw/78ce45b376ede40de91eaeed7c3f8544a9e5dc24/sliding.jpeg", ansImg: "" },
-                { q: "2アウトランナー3るい。キャッチャーがボールをはじいて バッターはふりにげ。バッターが1るいでアウトになる前に3るいランナーはホームイン！点は はいる？", c: ["はいらない", "はいる"], 
-                a: 0, e: "1るいがフォースプレイだから 点にはならないよ。(ないやゴロと同じだね)", img: "", ansImg: "" },
-                { q: "ランナー2，3るい。3るいランナーがはさまれた！なんとかもどったけど、気づいたら2人のランナーが3るいベースに立っています。2人ともタッチされたらどうなる？", c: ["後ろの(2るい)ランナーがアウト", "前の(3るい)ランナーがアウト"], 
-                a: 0, e: "ベースは、前を走っている(3るい)ランナーのものなんだ。2るいから走ってきたランナーがアウトになるよ", img: "https://github.com/yuyusuke0701/Baseball-QUIZ/raw/f64dc8d9d9837ca37f64e8e896040b658f27d88f/base_2.jpg", ansImg: "" },
-                { q: "ランナーが 3るいに います。ピッチャーが ボークを しました。どうなる？", c: ["3るいの まま", "ホームへ 行ける"], 
-                a: 1, e: "ボークに なったら、すべての ランナーが 次のベースへ すすめるよ。", img: "", ansImg: "" },
-                { q: "ランナーで はさまれたとき、どこまでにげていい？", c: ["ラインの左右1ｍくらいまで", "どこまでにげてもよい"], 
-                a: 0, e: "ラインからはなれすぎるとアウトになるよ！めやすは3フィート(90cmくらい)と言われているよ！。", img: "", ansImg: "" }
-            ],
-            fielding: [
-                { q: "「ボールデッド」とは どういう いみ？", c: ["プレー中のこと", "プレーがとまっているときのこと"], 
-                a: 1, e: "たとえば、ファールを打ったときや ピッチャーがボークをしたときが 「ボールデッド」。ランナーは とうるいできないよ！", img: "", ansImg: "" },
-                { q: "「ボールインプレ―」なのはどっち？", c: ["フォアボール", "デッドボール"], 
-                a: 1, e: "ボールインプレ―は しあいがとまっていないということだよ！だからランナーがぼーっとしていたら タッチアウトできる！", img: "", ansImg: "" },
-                { q: "ないやフライがファールゾーンに上がった。フライをはじいてしまい そのままフェアゾーンにころがってしまった！これはフェア？", c: ["フェア", "ファール"], 
-                a: 1, e: "ファールです。さわったばしょが どこかで きまるよ！", img: "https://github.com/yuyusuke0701/Baseball-QUIZ/raw/2b7fe876d1345fa7bb7f2f735348b91c4bde74b2/baseball_fly_error.png", ansImg: "" },
-                { q: "バッターが打ったボールが フェアゾーンにいるやしゅの 体に当たって ファールゾーンへ 出ました。どうなる？", c: ["フェア", "ファール"], 
-                a: 0, e: "フェアです。おなじく、さいしょにさわったばしょが どこかで きまるよ！。", img: "", ansImg: "" },
-                { q: "6→4→3のダブルプレー！さいしょにボールをとったのはだれ？", c: ["セカンド", "ショート"], 
-                a: 1, e: "しゅびのポジションには、それぞればんごうがついてるよ。ショート(6)→セカンド(4)→ファースト(3)のじゅんばんにボールがわたったんだね！", img: "", ansImg: "https://github.com/yuyusuke0701/Baseball-QUIZ/raw/d08a2cabb4065ac3a234ec3fd3ab7b6bb53ded47/position.jpg" },
-                { q: "1アウト ランナー1,2るい。「インフィールドフライ」としんぱんが言った！わざと ボールを おとして ダブルプレーを ねらうことはできる？", c: ["できる", "できない"], 
-                a: 1, e: "わざと おとしても、打ったバッターは しんぱんが「インフィールドフライ」と言ったしゅんかんに アウトになる ルールなんだ。", img: "https://github.com/yuyusuke0701/Baseball-QUIZ/raw/cb17febcda174b15ff13911ec752209b63c21193/baseball_071.jpg", ansImg: "" },
-                { q: "セットポジションに入ったピッチャーが かんぜんにとまらないでホームになげました。これはボーク？", c: ["ボーク", "ボークじゃない"], 
-                a: 0, e: "「ボーク」だよ。セットポジションは、1ど とまらないといけないよ！", img: "https://github.com/yuyusuke0701/Baseball-QUIZ/raw/053601a62fd1e6a301beed9f90bf0a675e5cf279/setposision.jpg", ansImg: "" },
-                { q: "ランナー3るい。右ピッチャーが プレートに 足を おいたまま、3るいへ なげる 「まね」を したらボーク？", c: ["ボーク", "ボークじゃない"], 
-                a: 1, e: "「ボーク」だよ。プレートに足をおいたまま 「けんせい」するときは ちゃんとボールを投げないとボークになるんだ！", img: "", ansImg: "" },
-                { q: "ランナー2るい。ピッチャーが プレートから あしを はずして、2るいランナーのところに 走って行って タッチをした！これはボーク？", c: ["ボーク", "ボークじゃない"], 
-                a: 1, e: "プレートから足を はずせば、ピッチャーも ふつうの やしゅとおなじ。うごいて いいよ。", img: "", ansImg: "" },
-                { q: "ランナーにグローブで タッチしたけれど、ボールは はんたいの手にもっていました。これでアウトにできる？", c: ["アウト", "セーフ"], 
-                a: 1, e: "ボールを もっている 手(グローブ)で タッチしないと アウトには ならないよ。", img: "", ansImg: "" },
-                { q: "1アウト ランナー1るい。バッターはファーストゴロを打ちました。ファーストは1るいベースをふんでから 2るいへそうきゅう！2るいでアウトをとるには？", c: ["フォースプレー", "タッチプレー"], 
-                a: 1, e: "さきにバッターランナーがアウトになると ランナーは1るいにもどれるようになるよ！タッチがひつようだ。", img: "https://github.com/yuyusuke0701/Baseball-QUIZ/raw/d94b8280ca8f1ee059f1ff1da7eb9ff5ac1c60a9/touchplay.png", ansImg: "" },
-                { q: "やしゅの投げたボールが、しんぱんに あたりました。どうなる？", c: ["しあいが止まる(ボールデッド)", "そのまま つづける"], 
-                a: 1, e: "しんぱんに あたっても しあいは 止まらないよ！", img: "", ansImg: "" },
-                { q: "バッターが打つときに、ふったバットがキャッチャーミッドに あたってしまいました。どうなる？", c: ["バッターは1るいへ", "バッターアウト"], 
-                a: 0, e: "キャッチャーが じゃまをした「だげき ぼうがい」とおもわれてしまうから ちゅういだよ。", img: "https://github.com/yuyusuke0701/Baseball-QUIZ/raw/9b9b3edb1cf4805fd34dce1a82d3b0f3feaf67b2/baseball_076.jpg", ansImg: "" },
-                { q: "がいやフライを とったあと、いきおいで グラウンドの外に出てしまいました。どうなる？", c: ["アウト", "セーフ"], 
-                a: 0, e: "ボールを おとさなければ アウトだよ！", img: "", ansImg: "" },
-                { q: "グローブをなげて ボールに あてて 止めました。どうなる？", c: ["ファインプレーなのでオッケー！", "反そく"], 
-                a: 1, e: "グローブを なげたりして ボールを 止めるのは 反そくだよ。ルールではランナーは3つ すすめちゃうよ。", img: "https://github.com/yuyusuke0701/Baseball-QUIZ/raw/cb17febcda174b15ff13911ec752209b63c21193/baseball_085.jpg", ansImg: "" },
-                { q: "3るいからランナーが走ってきたので、ボールを もっていない キャッチャーが、ホームベースをふまれないように ブロックしました。どうなる？", c: ["テクニックだからOK", "走るいぼうがい(セーフ)"], 
-                a: 1, e: "ボールをもっていないのに ベースをふまれないようにするのは「走るのを じゃました」ことに なるから セーフだよ。", img: "", ansImg: "" },
-                { q: "だきゅうが、がいやのファールゾーンにがおちました。バウンドがかわって フェアゾーンにボールがころがった！これはフェア？", c: ["フェア", "ファール"], 
-                a: 1, e: "「ベースよりうしろ」で ファールからフェアゾーンにころがっても フェアにはならないよ", img: "https://github.com/yuyusuke0701/Baseball-QUIZ/raw/a7c2895cd30f6185f6b03c5644128e4e56e99df9/foulzone.gif", ansImg: "" },
-                { q: "ランナー3るい。ランナーはタッチアップしたけど、がいやがキャッチする前にスタートしているところを見た！やしゅは このときどうしたらいい？", c: ["しんぱんがアウトと言うのをまつ", "ボールをもって3るいベースをふんで しんぱんにアピールする"], 
-                a: 1, e: "自分からしんぱんにアピールします。しんぱんはおしえてくれないよ。せいこうしたらアウトだ！", img: "https://github.com/yuyusuke0701/Baseball-QUIZ/raw/47bbd5f7303dba72419bfbd22a2acd03239a19a9/touchup.jpg", ansImg: "" },
-                { q: "バッターがバントしたボールが、ファールゾーンから フェアゾーンにむかって コロコロころがっている。フェアになる前にボールをキャッチ！これはフェア？ファール？", c: ["フェア", "ファール"], 
-                a: 1, e: "ファール！アウトにするのがむずかしそうだったら、ファールにしたほうが いいよね！", img: "", ansImg: "" },
-                { q: "ランナー1，3るいで、ないやゴロがきました。フォースプレーでアウトをとれるのは？", c: ["1,2るい", "ホームと1るい"], 
-                a: 0, e: "3るいランナーはうしろからランナーがきていないから もどることが できるよ！", img: "", ansImg: "" }
-            ]
-        };
-
-        let allUsers = JSON.parse(localStorage.getItem('bq_multi_users') || '{}');
-        let currentUser = localStorage.getItem('bq_current_name') || '';
-
-        window.onload = function() {
-            refreshUserDropdown();
-            if (currentUser && allUsers[currentUser]) { document.getElementById('user-select').value = currentUser; }
-            updateHighScoreAndRank();
-        };
-
-        function refreshUserDropdown() {
-            const select = document.getElementById('user-select');
-            select.innerHTML = '<option value="">-- ユーザーを えらぶ --</option>';
-            Object.keys(allUsers).sort().forEach(name => {
-                const opt = document.createElement('option'); opt.value = name; opt.innerText = name;
-                select.appendChild(opt);
-            });
-            select.innerHTML += '<option value="ACTION_ADD">＋ あたらしい 名前を登録</option>';
-            select.innerHTML += '<option value="ACTION_DELETE">❌ いまのユーザーを 消す</option>';
-        }
-
-        function handleUserSelection(val) {
-            if (val === "ACTION_ADD") {
-                const name = prompt("名前を入力");
-                if (name && name.trim()) {
-                    const tName = name.trim();
-                    if (!allUsers[tName]) allUsers[tName] = { batting: 0, running: 0, fielding: 0 };
-                    currentUser = tName; saveAndRefresh();
-                } else { document.getElementById('user-select').value = currentUser; }
-            } else if (val === "ACTION_DELETE") {
-                if (!currentUser) return;
-                if (confirm(`${currentUser} さんの きろくを 消しますか？`)) {
-                    delete allUsers[currentUser]; currentUser = ""; saveAndRefresh();
-                } else { document.getElementById('user-select').value = currentUser; }
-            } else {
-                currentUser = val; localStorage.setItem('bq_current_name', currentUser); updateHighScoreAndRank();
-            }
-        }
-
-        function saveAndRefresh() {
-            localStorage.setItem('bq_multi_users', JSON.stringify(allUsers));
-            localStorage.setItem('bq_current_name', currentUser);
-            refreshUserDropdown(); document.getElementById('user-select').value = currentUser; updateHighScoreAndRank();
-        }
-
-        function updateHighScoreAndRank() {
-            let b = 0, r = 0, f = 0;
-            if (currentUser && allUsers[currentUser]) {
-                const u = allUsers[currentUser]; b = u.batting || 0; r = u.running || 0; f = u.fielding || 0;
-            }
-            document.getElementById('best-batting').innerText = b;
-            document.getElementById('best-running').innerText = r;
-            document.getElementById('best-fielding').innerText = f;
-            const total = b + r + f;
-            const rName = document.getElementById('rank-name'); const rDisp = document.getElementById('rank-display');
-            rDisp.className = "bg-white rounded-2xl px-6 py-2 shadow-lg border-4 rank-card inline-block ";
-            if (!currentUser) { rName.innerText = "---"; rDisp.classList.add("rank-rookie"); return; }
-            
-            if (total === 300) { rName.innerText = "👑 ルールマスター"; rDisp.classList.add("rank-master"); }
-            else if (total >= 270) { rName.innerText = "🥇 Aクラス"; rDisp.classList.add("rank-a"); }
-            else if (total >= 200) { rName.innerText = "🥈 Bクラス"; rDisp.classList.add("rank-b"); }
-            else if (total >= 100) { rName.innerText = "🥉 Cクラス"; rDisp.classList.add("rank-c"); }
-            else { rName.innerText = "🌱 ルーキー"; rDisp.classList.add("rank-rookie"); }
-        }
-
-        function resetScores() {
-            if (!currentUser) return;
-            if (confirm(`${currentUser} さんの スコアを 0 に もどしますか？`)) {
-                allUsers[currentUser] = { batting: 0, running: 0, fielding: 0 };
-                localStorage.setItem('bq_multi_users', JSON.stringify(allUsers)); updateHighScoreAndRank();
-            }
-        }
-
-        let currentCategory = ""; let currentSet = []; let qIndex = 0; let correctCount = 0;
-
-        function showScreen(id) {
-            ['screen-top', 'screen-quiz', 'screen-feedback', 'screen-result'].forEach(s => document.getElementById(s).classList.add('hidden'));
-            document.getElementById(id).classList.remove('hidden');
-        }
-
-        function initQuiz(cat) {
-            if (!currentUser) { alert("なまえを えらんでね！"); return; }
-            document.getElementById('user-select').disabled = true;
-            document.getElementById('rank-display').classList.add('hidden');
-            currentCategory = cat; currentSet = quizData[cat]; qIndex = 0; correctCount = 0;
-            showScreen('screen-quiz'); renderQuestion();
-        }
-
-        function abortQuiz() {
-            if (confirm("さいてんせずに トップ画面に もどりますか？")) { goTop(); }
-        }
-
-        function renderQuestion() {
-            const data = currentSet[qIndex];
-            document.getElementById('display-q-num').innerText = `${qIndex + 1} / ${currentSet.length}`;
-            document.getElementById('display-score-running').innerText = Math.round((correctCount / currentSet.length) * 100) + " 点";
-            document.getElementById('question-text').innerText = data.q;
-            
-            const imgContainer = document.getElementById('question-image-container');
-            if (data.img) {
-                imgContainer.innerHTML = `<img src="${data.img}" class="q-image shadow-md" alt="question">`;
-                imgContainer.classList.remove('hidden');
-            } else {
-                imgContainer.innerHTML = ''; imgContainer.classList.add('hidden');
-            }
-            
-            const container = document.getElementById('choices-container'); container.innerHTML = '';
-            data.c.forEach((choice, i) => {
-                const btn = document.createElement('button');
-                btn.className = "btn-push w-full py-4 px-5 bg-white border-2 border-blue-200 border-b-8 rounded-2xl text-lg font-bold text-blue-800 text-left flex items-center shadow-sm";
-                btn.innerHTML = `<span class="bg-blue-600 text-white w-7 h-7 rounded-full flex items-center justify-center mr-3 text-xs font-black">${i + 1}</span> ${choice}`;
-                btn.onclick = () => checkAnswer(i); container.appendChild(btn);
-            });
-        }
-
-        function checkAnswer(idx) {
-            const data = currentSet[qIndex]; const isCorrect = (idx === data.a); playSound(isCorrect);
-            const card = document.getElementById('feedback-card'); const icon = document.getElementById('result-icon'); const txt = document.getElementById('result-text');
-            
-            // --- 解説画像の表示処理 ---
-            const fbImgContainer = document.getElementById('feedback-image-container');
-            // 解説用画像(ansImg)がある場合はそれを、ない場合は問題用画像(img)を出す（問題画像もなければ非表示）
-            const displayImg = data.ansImg || data.img; 
-            
-            if (displayImg) {
-                fbImgContainer.innerHTML = `<img src="${displayImg}" class="q-image shadow-md" alt="feedback">`;
-                fbImgContainer.classList.remove('hidden');
-            } else {
-                fbImgContainer.innerHTML = '';
-                fbImgContainer.classList.add('hidden');
-            }
-            // ------------------------
-
-            if (isCorrect) {
-                correctCount++; card.className = "bg-green-100 border-green-300 rounded-3xl p-8 shadow-2xl text-center border-b-8";
-                icon.innerHTML = "⭕️"; txt.innerText = "せいかい！"; txt.className = "text-3xl font-black mb-4 text-green-700";
-            } else {
-                card.className = "bg-red-100 border-red-300 rounded-3xl p-8 shadow-2xl text-center border-b-8";
-                icon.innerHTML = "❌"; txt.innerText = "ざんねん！"; txt.className = "text-3xl font-black mb-4 text-red-700";
-            }
-            document.getElementById('explanation-text').innerText = data.e; showScreen('screen-feedback');
-        }
-
-        function nextQuestion() {
-            qIndex++;
-            if (qIndex < currentSet.length) { renderQuestion(); showScreen('screen-quiz'); }
-            else {
-                const finalScore = Math.round((correctCount / currentSet.length) * 100);
-                document.getElementById('final-score').innerText = finalScore;
-                const commentEl = document.getElementById('final-comment');
-                if (finalScore === 100) commentEl.innerText = "完璧！天才ルールマスター！";
-                else if (finalScore >= 80) commentEl.innerText = "すごい！次は満点をめざそう！";
-                else if (finalScore >= 50) commentEl.innerText = "おしかった！あと少しで合格だ！";
-                else commentEl.innerText = "どんまい！何度もやって覚えよう！";
-                if (currentUser && allUsers[currentUser]) {
-                    const lastBest = allUsers[currentUser][currentCategory] || 0;
-                    if (finalScore > lastBest) { allUsers[currentUser][currentCategory] = finalScore; saveAndRefresh(); }
-                }
-                showScreen('screen-result');
-            }
-        }
-
-        function goTop() { 
-            document.getElementById('user-select').disabled = false; 
-            document.getElementById('rank-display').classList.remove('hidden');
-            updateHighScoreAndRank(); showScreen('screen-top'); 
-        }
-    </script>
-</body>
-</html>
+                { q: "ランナー1,2るいでバッターがないやフライを打
