@@ -135,7 +135,6 @@
             osc.start(); osc.stop(now + 0.3);
         }
 
-        // クイズデータ: ansImg プロパティで解説用画像を指定可能
         const quizData = {
             beginner: [
                 { q: "1回の こうげきで、アウトが 何こ になったら こうたい？", c: ["3こ", "4こ"],
@@ -406,9 +405,7 @@
             const data = currentSet[qIndex]; const isCorrect = (idx === data.a); playSound(isCorrect);
             const card = document.getElementById('feedback-card'); const icon = document.getElementById('result-icon'); const txt = document.getElementById('result-text');
             
-            // --- 解説画像の表示処理 ---
             const fbImgContainer = document.getElementById('feedback-image-container');
-            // 解説用画像(ansImg)がある場合はそれを、ない場合は問題用画像(img)を出す（問題画像もなければ非表示）
             const displayImg = data.ansImg || data.img; 
             
             if (displayImg) {
@@ -418,7 +415,6 @@
                 fbImgContainer.innerHTML = '';
                 fbImgContainer.classList.add('hidden');
             }
-            // ------------------------
 
             if (isCorrect) {
                 correctCount++; card.className = "bg-green-100 border-green-300 rounded-3xl p-8 shadow-2xl text-center border-b-8";
