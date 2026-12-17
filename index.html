@@ -24,48 +24,48 @@
         @keyframes glow { from { box-shadow: 0 0 10px #f59e0b; } to { box-shadow: 0 0 25px #fbbf24; } }
         
         select:disabled { background-color: #e5e7eb; color: #9ca3af; cursor: not-allowed; opacity: 0.7; }
-        .q-image { width: 100%; max-width: 100%; max-height: 240px; object-fit: contain; border-radius: 0.75rem; background: #f9fafb; }
+        .q-image { width: auto; max-width: 100%; max-height: 210px; object-fit: contain; border-radius: 0.75rem; background: #f9fafb; }
     </style>
 </head>
-<body class="min-h-screen w-full flex flex-col items-stretch px-3 py-3">
+<body class="min-h-screen flex flex-col items-center py-3">
 
-    <header id="main-header" class="w-full text-center py-2">
+    <header id="main-header" class="w-[92%] max-w-[520px] mx-auto text-center pt-1 pb-2">
         <p class="text-xs font-bold text-blue-700 tracking-widest mb-0.5 uppercase">Condors Special Edition</p>
         <h1 class="text-3xl font-black text-blue-900 italic tracking-tighter uppercase">Baseball Quiz</h1>
         
-        <div class="my-2.5 flex items-center justify-center gap-2.5 w-full">
-            <select id="user-select" onchange="handleUserSelection(this.value)" class="flex-1 px-3 py-2.5 border-2 border-blue-200 rounded-xl font-bold text-blue-700 text-sm bg-white shadow-sm outline-none"></select>
+        <div class="mt-2.5 flex items-center justify-center gap-2.5 w-full">
+            <select id="user-select" onchange="handleUserSelection(this.value)" class="flex-1 min-w-0 px-3 py-2.5 border-2 border-blue-200 rounded-xl font-bold text-blue-700 text-sm bg-white shadow-sm outline-none"></select>
             
-            <div id="rank-display" class="bg-white rounded-2xl px-4 py-1.5 shadow-lg border-4 rank-card shrink-0 text-center">
+            <div id="rank-display" class="bg-white rounded-2xl px-4 py-1.5 shadow-md border-4 rank-card shrink-0 text-center">
                 <span class="text-[10px] font-bold text-gray-400 block leading-none uppercase">Player Rank</span>
                 <span id="rank-name" class="text-base font-black italic">---</span>
             </div>
         </div>
     </header>
 
-    <main id="app-container" class="w-full flex-1 flex flex-col">
-        <div id="screen-top" class="w-full flex-1 flex flex-col justify-between gap-3">
-            <div class="bg-white rounded-3xl p-4 shadow-xl text-center border-b-8 border-gray-200 w-full">
+    <main id="app-container" class="w-[92%] max-w-[520px] mx-auto">
+        <div id="screen-top" class="space-y-3.5">
+            <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-xl text-center border-b-8 border-gray-200">
                 <p class="text-base font-bold text-gray-700 mb-3">どの ルールに ちょうせん する？</p>
-                <div class="grid gap-3 w-full">
-                    <button onclick="initQuiz('beginner')" class="btn-push w-full py-4 bg-purple-500 border-b-8 border-purple-700 text-white rounded-2xl font-bold text-xl uppercase tracking-widest">
+                <div class="grid gap-2.5">
+                    <button onclick="initQuiz('beginner')" class="btn-push w-full py-3.5 bg-purple-500 border-b-8 border-purple-700 text-white rounded-2xl font-bold text-xl uppercase tracking-widest">
                          ビギナー <p class="text-xs mt-0.5 opacity-90 font-bold">さいこう：<span id="best-beginner">0</span>点</p>
                     </button>
-                    <button onclick="initQuiz('batting')" class="btn-push w-full py-4 bg-orange-500 border-b-8 border-orange-700 text-white rounded-2xl font-bold text-xl uppercase tracking-widest">
+                    <button onclick="initQuiz('batting')" class="btn-push w-full py-3.5 bg-orange-500 border-b-8 border-orange-700 text-white rounded-2xl font-bold text-xl uppercase tracking-widest">
                          だげき <p class="text-xs mt-0.5 opacity-90 font-bold">さいこう：<span id="best-batting">0</span>点</p>
                     </button>
-                    <button onclick="initQuiz('running')" class="btn-push w-full py-4 bg-green-500 border-b-8 border-green-700 text-white rounded-2xl font-bold text-xl uppercase tracking-widest">
+                    <button onclick="initQuiz('running')" class="btn-push w-full py-3.5 bg-green-500 border-b-8 border-green-700 text-white rounded-2xl font-bold text-xl uppercase tracking-widest">
                          そうるい <p class="text-xs mt-0.5 opacity-90 font-bold">さいこう：<span id="best-running">0</span>点</p>
                     </button>
-                    <button onclick="initQuiz('fielding')" class="btn-push w-full py-4 bg-blue-500 border-b-8 border-blue-700 text-white rounded-2xl font-bold text-xl uppercase tracking-widest">
+                    <button onclick="initQuiz('fielding')" class="btn-push w-full py-3.5 bg-blue-500 border-b-8 border-blue-700 text-white rounded-2xl font-bold text-xl uppercase tracking-widest">
                          しゅび <p class="text-xs mt-0.5 opacity-90 font-bold">さいこう：<span id="best-fielding">0</span>点</p>
                     </button>
                 </div>
             </div>
 
-            <div class="bg-white rounded-2xl p-4 shadow-md border-2 border-gray-100 w-full">
+            <div class="bg-white rounded-2xl px-4 py-3.5 shadow-md border-2 border-gray-100">
                 <h3 class="text-center font-black text-gray-400 text-xs mb-2 italic">RANK TABLE</h3>
-                <div class="grid grid-cols-2 gap-y-1.5 text-xs font-bold text-gray-600 px-1">
+                <div class="grid grid-cols-2 gap-y-1.5 gap-x-2 text-xs font-bold text-gray-600 px-1">
                     <div class="flex items-center">🌱 ルーキー (0〜)</div>
                     <div class="flex items-center">🥉 Cクラス (120〜)</div>
                     <div class="flex items-center">🥈 Bクラス (240〜)</div>
@@ -77,25 +77,25 @@
             <button onclick="resetScores()" class="w-full py-1 text-xs text-gray-400 font-bold underline">いまのユーザーの きろくを けす</button>
         </div>
 
-        <div id="screen-quiz" class="hidden space-y-3 w-full">
+        <div id="screen-quiz" class="hidden space-y-3">
             <div class="flex justify-between px-1 font-bold text-blue-900 text-sm italic">
                 <span id="display-q-num" class="bg-white px-3.5 py-1 rounded-full shadow-sm">1 / 20</span>
                 <span id="display-score-running" class="bg-blue-100 px-3.5 py-1 rounded-full shadow-sm text-blue-600">0 点</span>
             </div>
-            <div class="bg-white rounded-3xl p-5 shadow-xl border-b-8 border-gray-200 w-full">
+            <div class="bg-white rounded-3xl p-5 shadow-xl border-b-8 border-gray-200">
                 <p id="question-text" class="text-xl font-bold text-gray-800 leading-relaxed mb-4 min-h-[60px]"></p>
-                <div id="question-image-container" class="flex justify-center mb-5 hidden w-full"></div>
-                <div id="choices-container" class="grid gap-3 w-full"></div>
+                <div id="question-image-container" class="flex justify-center mb-5 hidden"></div>
+                <div id="choices-container" class="grid gap-3"></div>
             </div>
-            <button onclick="abortQuiz()" class="w-full py-3 text-gray-400 font-bold text-sm">さいてんせずにトップへもどる</button>
+            <button onclick="abortQuiz()" class="w-full py-2.5 text-gray-400 font-bold text-sm">さいてんせずにトップへもどる</button>
         </div>
 
-        <div id="screen-feedback" class="hidden space-y-3 w-full">
-            <div id="feedback-card" class="rounded-3xl p-6 shadow-2xl text-center border-b-8 w-full">
+        <div id="screen-feedback" class="hidden space-y-3">
+            <div id="feedback-card" class="rounded-3xl p-6 shadow-2xl text-center border-b-8">
                 <div id="result-icon" class="text-6xl mb-3"></div>
                 <h2 id="result-text" class="text-3xl font-black mb-4"></h2>
                 
-                <div id="feedback-image-container" class="flex justify-center mb-4 hidden w-full"></div>
+                <div id="feedback-image-container" class="flex justify-center mb-4 hidden"></div>
 
                 <div class="bg-white bg-opacity-70 rounded-2xl p-4 text-left mb-5 border-2 border-white">
                     <p id="explanation-text" class="text-lg font-bold text-gray-800 leading-relaxed"></p>
@@ -105,8 +105,8 @@
             <button onclick="abortQuiz()" class="w-full py-2 text-gray-400 font-bold text-sm">さいてんせずにトップへもどる</button>
         </div>
 
-        <div id="screen-result" class="hidden w-full">
-            <div class="bg-white rounded-3xl p-7 shadow-xl text-center border-b-8 border-gray-200 w-full">
+        <div id="screen-result" class="hidden">
+            <div class="bg-white rounded-3xl p-7 shadow-xl text-center border-b-8 border-gray-200">
                 <h2 class="text-2xl font-bold text-gray-600 mb-2">クイズ おわり！</h2>
                 <div class="text-7xl font-black text-orange-600 my-4">
                     <span id="final-score">0</span><span class="text-2xl ml-1 text-gray-400">点</span>
@@ -139,26 +139,30 @@
         // クイズデータ: ansImg プロパティで解説用画像を指定可能
         const quizData = {
             beginner: [
-                { q: "1回の こうげきで、アウトが 何こ になったら こうたい？", c: ["3こ", "4こ"],
-                a: 0, e: "アウトが 3こ になったら こうげきと しゅびが いれかわるよ！", img: "", ansImg: "" },
-                { q: "ストライクが 何こ あつまると「三しん」で アウトになる？", c: ["3こ", "4こ"],
-                a: 0, e: "ストライクが 3こ たまると 三しん！バットを ふって 空ぶりしても、みのがしても 3こで アウトだよ。", img: "", ansImg: "" },
-                { q: "ボールが 何こ あつまると「フォアボール」で 1るいに 行ける？", c: ["3こ", "4こ"],
-                a: 1, e: "ボールが 4こ たまると フォアボール！1るいベースへ すすめるよ。", img: "", ansImg: "" },
-                { q: "バッターが 打ったあと、どの じゅんばんで ベースを まわる？", c: ["1るい → 2るい → 3るい → ホーム", "1るい → 3るい → 2るい → ホーム"],
-                a: 0, e: "ホームベースから スタートして、1るい → 2るい → 3るい → ホーム のじゅんばんで まわるよ！", img: "", ansImg: "" },
-                { q: "飛んだボールを 地面に おちる前に キャッチしたら どうなる？", c: ["バッターは アウト", "やりなおし"],
-                a: 0, e: "フライや ライナーを 地面につく前に とられたら、そのしゅんかんに バッターは アウトだよ！", img: "", ansImg: "" },
-                { q: "打ったボールが 1るい線や 3るい線の 外におちました。これは なんていう？", c: ["フェア", "ファール"],
-                a: 1, e: "ラインの 外におちたら「ファール」。ランナーは すすめないよ（2ストライク後の ファールは 三しんにならないよ）。", img: "", ansImg: "" },
-                { q: "ランナーが いないときに、1るいへ 走っている バッターを アウトにするには どうする？", c: ["1るいベースを ボールをもったまま ふむ（またはタッチする）", "ピッチャーに ボールを もどす"],
-                a: 0, e: "1るいへ 走るときは、ボールをもった やしゅが 1るいベースを ふめば フォースアウトに なるよ！", img: "", ansImg: "" },
-                { q: "すでに ベースの上に まっている ランナーを アウトにするには どうする？", c: ["ボールをもった やしゅが ランナーの 体に ふれる（タッチする）", "ベースを ボールで ふむ"],
-                a: 0, e: "ベースの上に いるときは、ボールをもった やしゅが ランナーに「タッチ」しないと アウトに ならないよ。", img: "", ansImg: "" },
-                { q: "3るいに ランナーが いるとき、ホームベースを ふんだら どうなる？", c: ["1てん はいる", "アウトになる"],
-                a: 0, e: "3るいから 1るい・2るい・3るいと ちゃんとした じゅんばんで ホームを ふめば 1てん はいるよ！", img: "", ansImg: "" },
-                { q: "野球は 1チーム 何人で まもる スポーツ？", c: ["9人", "11人"],
-                a: 0, e: "ピッチャー・キャッチャーと 内野・外野を あわせて 9人で まもるよ！", img: "", ansImg: "" }
+                { q: "野球は 何人 対 何人で まもる スポーツ？", c: ["9人 対 9人", "11人 対 11人"],
+                a: 0, e: "こうげきと しゅびが 9人ずつで たたかうよ。ひかえの 選手と こうたい することも できるんだ！", img: "", ansImg: "" },
+                { q: "3回 アウトに なったら どうなる？", c: ["こうげきと しゅびが いれかわる", "しあいが おわる"],
+                a: 0, e: "アウトが 3つ たまると こうしゅこうたい！しゅびは はやく 3つの アウトを とろうとするよ。", img: "", ansImg: "" },
+                { q: "得点できるのは どっちの チーム？", c: ["こうげき チーム", "しゅび チーム"],
+                a: 0, e: "てんを いれられるのは こうげき チームだけ。きめられた 回で てんが 多い チームの 勝ちだよ！", img: "", ansImg: "" },
+                { q: "ランナーが 1てん いれるには どうしたら いい？", c: ["1るい → 2るい → 3るい → ホームと 1周して ホームを ふむ", "1るいを ふむだけで 1てん"],
+                a: 0, e: "グラウンドを 1周して、さいごに ホームベースを ふむと 1てん はいるよ！", img: "", ansImg: "" },
+                { q: "ランナーが ベースに ふれている あいだ、しゅびに タッチされたら アウトになる？", c: ["アウトに ならない", "アウトに なる"],
+                a: 0, e: "1るい・2るい・3るいの ベースに ちゃんとしりぞいて ふれている あいだは タッチされても セーフだよ。", img: "", ansImg: "" },
+                { q: "打った ボールが 白線の 外（ファールゾーン）に おちたら どうなる？", c: ["ファールに なり、うちなおしになる", "ヒットに なる"],
+                a: 0, e: "白線の なかに 打たないと ファール！ヒットや ホームランには ならず、うちなおしに なるよ。", img: "", ansImg: "" },
+                { q: "2ストライクの ときに ファールを 打ったら、三振で アウトになる？", c: ["三振には ならず、うちなおしになる", "そのしゅんかん 三振で アウト"],
+                a: 0, e: "2ストライクの あとに ファールを 打っても 三振には ならないよ。なんども ねばって 打つことも できるんだ！", img: "", ansImg: "" },
+                { q: "ボール球が 4つ たまったら どうなる？", c: ["フォアボールで 1るいに すすめる", "3アウト こうたい"],
+                a: 0, e: "1回の だせきで ボールが 4つ たまると「フォアボール」になって、打たなくても 1るいに 行けるよ！", img: "", ansImg: "" },
+                { q: "ピッチャーの 投げた ボールが バッターの 体に あたったら どうなる？", c: ["デッドボールで 1るいに すすめる", "ストライクになる"],
+                a: 0, e: "体に あたったら「デッドボール（死球）」になって、1るいに すすめるよ（いたかったね…）。", img: "", ansImg: "" },
+                { q: "打った ボールが 地面に おちる 前に キャッチされたら どうなる？", c: ["バッターは アウト（フライアウト）", "ボールが おちるまで まつ"],
+                a: 0, e: "地面につく 前に ノーバウンドで とられたら、フライアウトで バッターは アウトに なるよ。", img: "", ansImg: "" },
+                { q: "地面に バウンドした 打球を とって、バッターが 1るいに つく より はやく 1るいに 投げたら どうなる？", c: ["バッターは アウト（ゴロアウト）", "セーフになる"],
+                a: 0, e: "バウンドした ボールを とって、1るいベースを ふむ より はやく 1るいに ボールを おくると アウトになるよ！", img: "", ansImg: "" },
+                { q: "ランナーを すすめる ために、バットを ふらずに 寝かせて コツンと ころがす プレーを なんていう？", c: ["バント", "ホームラン"],
+                a: 0, e: "自分が アウトになってでも ランナーを すすめる 作戦が「バント（犠打）」だよ！", img: "", ansImg: "" }
             ],
             batting: [
                 { q: "2ストライクから バントをしたけれど、ファールボールに なりました。どうなる？", c: ["ファールだから2ストライクのまま", "三しん（アウト）"], 
@@ -343,7 +347,7 @@
             document.getElementById('best-fielding').innerText = f;
             const total = bg + b + r + f;
             const rName = document.getElementById('rank-name'); const rDisp = document.getElementById('rank-display');
-            rDisp.className = "bg-white rounded-2xl px-4 py-1.5 shadow-lg border-4 rank-card shrink-0 text-center ";
+            rDisp.className = "bg-white rounded-2xl px-4 py-1.5 shadow-md border-4 rank-card shrink-0 text-center ";
             if (!currentUser) { rName.innerText = "---"; rDisp.classList.add("rank-rookie"); return; }
             
             if (total === 400) { rName.innerText = "👑 ルールマスター"; rDisp.classList.add("rank-master"); }
@@ -422,10 +426,10 @@
             // ------------------------
 
             if (isCorrect) {
-                correctCount++; card.className = "bg-green-100 border-green-300 rounded-3xl p-6 shadow-2xl text-center border-b-8 w-full";
+                correctCount++; card.className = "bg-green-100 border-green-300 rounded-3xl p-6 shadow-2xl text-center border-b-8";
                 icon.innerHTML = "⭕️"; txt.innerText = "せいかい！"; txt.className = "text-3xl font-black mb-4 text-green-700";
             } else {
-                card.className = "bg-red-100 border-red-300 rounded-3xl p-6 shadow-2xl text-center border-b-8 w-full";
+                card.className = "bg-red-100 border-red-300 rounded-3xl p-6 shadow-2xl text-center border-b-8";
                 icon.innerHTML = "❌"; txt.innerText = "ざんねん！"; txt.className = "text-3xl font-black mb-4 text-red-700";
             }
             document.getElementById('explanation-text').innerText = data.e; showScreen('screen-feedback');
