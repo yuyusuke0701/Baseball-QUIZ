@@ -24,88 +24,89 @@
         @keyframes glow { from { box-shadow: 0 0 10px #f59e0b; } to { box-shadow: 0 0 25px #fbbf24; } }
         
         select:disabled { background-color: #e5e7eb; color: #9ca3af; cursor: not-allowed; opacity: 0.7; }
-        .q-image { width: auto; max-height: 200px; object-fit: contain; border-radius: 0.75rem; background: #f9fafb; }
+        .q-image { width: 100%; max-width: 100%; max-height: 240px; object-fit: contain; border-radius: 0.75rem; background: #f9fafb; }
     </style>
 </head>
-<body class="min-h-screen flex flex-col items-center p-4">
+<body class="min-h-screen w-full flex flex-col items-stretch px-3 py-3">
 
-    <header id="main-header" class="w-full max-w-md text-center py-4">
-        <p class="text-sm font-bold text-blue-700 tracking-widest mb-1 uppercase">Condors Special Edition</p>
+    <header id="main-header" class="w-full text-center py-2">
+        <p class="text-xs font-bold text-blue-700 tracking-widest mb-0.5 uppercase">Condors Special Edition</p>
         <h1 class="text-3xl font-black text-blue-900 italic tracking-tighter uppercase">Baseball Quiz</h1>
         
-        <div class="my-3 flex flex-col items-center gap-3">
-            <select id="user-select" onchange="handleUserSelection(this.value)" class="w-full max-w-[260px] px-3 py-2 border-2 border-blue-200 rounded-xl font-bold text-blue-700 text-sm bg-white shadow-sm outline-none"></select>
+        <div class="my-2.5 flex items-center justify-center gap-2.5 w-full">
+            <select id="user-select" onchange="handleUserSelection(this.value)" class="flex-1 px-3 py-2.5 border-2 border-blue-200 rounded-xl font-bold text-blue-700 text-sm bg-white shadow-sm outline-none"></select>
             
-            <div id="rank-display" class="bg-white rounded-2xl px-6 py-2 shadow-lg border-4 rank-card inline-block">
+            <div id="rank-display" class="bg-white rounded-2xl px-4 py-1.5 shadow-lg border-4 rank-card shrink-0 text-center">
                 <span class="text-[10px] font-bold text-gray-400 block leading-none uppercase">Player Rank</span>
-                <span id="rank-name" class="text-xl font-black italic">---</span>
+                <span id="rank-name" class="text-base font-black italic">---</span>
             </div>
         </div>
     </header>
 
-    <main id="app-container" class="w-full max-w-md">
-        <div id="screen-top" class="space-y-6">
-            <div class="bg-white rounded-3xl p-6 shadow-xl text-center border-b-8 border-gray-200">
-                <p class="text-lg font-bold text-gray-700 mb-4">どの ルールに ちょうせん する？</p>
-                <div class="grid gap-4">
-                    <button onclick="initQuiz('beginner')" class="btn-push w-full py-5 bg-purple-500 border-b-8 border-purple-700 text-white rounded-2xl font-bold text-xl uppercase tracking-widest">
-                         ビギナー <p class="text-xs mt-1 opacity-90 font-bold">さいこう：<span id="best-beginner">0</span>点</p>
+    <main id="app-container" class="w-full flex-1 flex flex-col">
+        <div id="screen-top" class="w-full flex-1 flex flex-col justify-between gap-3">
+            <div class="bg-white rounded-3xl p-4 shadow-xl text-center border-b-8 border-gray-200 w-full">
+                <p class="text-base font-bold text-gray-700 mb-3">どの ルールに ちょうせん する？</p>
+                <div class="grid gap-3 w-full">
+                    <button onclick="initQuiz('beginner')" class="btn-push w-full py-4 bg-purple-500 border-b-8 border-purple-700 text-white rounded-2xl font-bold text-xl uppercase tracking-widest">
+                         ビギナー <p class="text-xs mt-0.5 opacity-90 font-bold">さいこう：<span id="best-beginner">0</span>点</p>
                     </button>
-                    <button onclick="initQuiz('batting')" class="btn-push w-full py-5 bg-orange-500 border-b-8 border-orange-700 text-white rounded-2xl font-bold text-xl uppercase tracking-widest">
-                         だげき <p class="text-xs mt-1 opacity-90 font-bold">さいこう：<span id="best-batting">0</span>点</p>
+                    <button onclick="initQuiz('batting')" class="btn-push w-full py-4 bg-orange-500 border-b-8 border-orange-700 text-white rounded-2xl font-bold text-xl uppercase tracking-widest">
+                         だげき <p class="text-xs mt-0.5 opacity-90 font-bold">さいこう：<span id="best-batting">0</span>点</p>
                     </button>
-                    <button onclick="initQuiz('running')" class="btn-push w-full py-5 bg-green-500 border-b-8 border-green-700 text-white rounded-2xl font-bold text-xl uppercase tracking-widest">
-                         そうるい <p class="text-xs mt-1 opacity-90 font-bold">さいこう：<span id="best-running">0</span>点</p>
+                    <button onclick="initQuiz('running')" class="btn-push w-full py-4 bg-green-500 border-b-8 border-green-700 text-white rounded-2xl font-bold text-xl uppercase tracking-widest">
+                         そうるい <p class="text-xs mt-0.5 opacity-90 font-bold">さいこう：<span id="best-running">0</span>点</p>
                     </button>
-                    <button onclick="initQuiz('fielding')" class="btn-push w-full py-5 bg-blue-500 border-b-8 border-blue-700 text-white rounded-2xl font-bold text-xl uppercase tracking-widest">
-                         しゅび <p class="text-xs mt-1 opacity-90 font-bold">さいこう：<span id="best-fielding">0</span>点</p>
+                    <button onclick="initQuiz('fielding')" class="btn-push w-full py-4 bg-blue-500 border-b-8 border-blue-700 text-white rounded-2xl font-bold text-xl uppercase tracking-widest">
+                         しゅび <p class="text-xs mt-0.5 opacity-90 font-bold">さいこう：<span id="best-fielding">0</span>点</p>
                     </button>
                 </div>
             </div>
 
-            <div class="bg-white rounded-2xl p-5 shadow-md border-2 border-gray-100">
-                <h3 class="text-center font-black text-gray-400 text-sm mb-3 italic">RANK TABLE</h3>
-                <div class="grid grid-cols-2 gap-y-2 text-xs font-bold text-gray-600 px-2">
+            <div class="bg-white rounded-2xl p-4 shadow-md border-2 border-gray-100 w-full">
+                <h3 class="text-center font-black text-gray-400 text-xs mb-2 italic">RANK TABLE</h3>
+                <div class="grid grid-cols-2 gap-y-1.5 text-xs font-bold text-gray-600 px-1">
                     <div class="flex items-center">🌱 ルーキー (0〜)</div>
                     <div class="flex items-center">🥉 Cクラス (120〜)</div>
                     <div class="flex items-center">🥈 Bクラス (240〜)</div>
                     <div class="flex items-center">🥇 Aクラス (350〜)</div>
-                    <div class="flex items-center col-span-2 mt-1">👑 ルールマスター (400)</div>
+                    <div class="flex items-center col-span-2 mt-0.5">👑 ルールマスター (400)</div>
                 </div>
             </div>
-            <button onclick="resetScores()" class="w-full text-xs text-gray-400 font-bold underline">いまのユーザーの きろくを けす</button>
+
+            <button onclick="resetScores()" class="w-full py-1 text-xs text-gray-400 font-bold underline">いまのユーザーの きろくを けす</button>
         </div>
 
-        <div id="screen-quiz" class="hidden space-y-4">
-            <div class="flex justify-between px-2 font-bold text-blue-900 text-sm italic">
-                <span id="display-q-num" class="bg-white px-3 py-1 rounded-full shadow-sm">1 / 20</span>
-                <span id="display-score-running" class="bg-blue-100 px-3 py-1 rounded-full shadow-sm text-blue-600">0 点</span>
+        <div id="screen-quiz" class="hidden space-y-3 w-full">
+            <div class="flex justify-between px-1 font-bold text-blue-900 text-sm italic">
+                <span id="display-q-num" class="bg-white px-3.5 py-1 rounded-full shadow-sm">1 / 20</span>
+                <span id="display-score-running" class="bg-blue-100 px-3.5 py-1 rounded-full shadow-sm text-blue-600">0 点</span>
             </div>
-            <div class="bg-white rounded-3xl p-6 shadow-xl border-b-8 border-gray-200">
+            <div class="bg-white rounded-3xl p-5 shadow-xl border-b-8 border-gray-200 w-full">
                 <p id="question-text" class="text-xl font-bold text-gray-800 leading-relaxed mb-4 min-h-[60px]"></p>
-                <div id="question-image-container" class="flex justify-center mb-6 hidden"></div>
-                <div id="choices-container" class="grid gap-3"></div>
+                <div id="question-image-container" class="flex justify-center mb-5 hidden w-full"></div>
+                <div id="choices-container" class="grid gap-3 w-full"></div>
             </div>
             <button onclick="abortQuiz()" class="w-full py-3 text-gray-400 font-bold text-sm">さいてんせずにトップへもどる</button>
         </div>
 
-        <div id="screen-feedback" class="hidden space-y-4">
-            <div id="feedback-card" class="rounded-3xl p-8 shadow-2xl text-center border-b-8">
-                <div id="result-icon" class="text-6xl mb-4"></div>
+        <div id="screen-feedback" class="hidden space-y-3 w-full">
+            <div id="feedback-card" class="rounded-3xl p-6 shadow-2xl text-center border-b-8 w-full">
+                <div id="result-icon" class="text-6xl mb-3"></div>
                 <h2 id="result-text" class="text-3xl font-black mb-4"></h2>
                 
-                <div id="feedback-image-container" class="flex justify-center mb-4 hidden"></div>
+                <div id="feedback-image-container" class="flex justify-center mb-4 hidden w-full"></div>
 
-                <div class="bg-white bg-opacity-60 rounded-xl p-5 text-left mb-6 border-2 border-white">
-                    <p id="explanation-text" class="text-lg font-bold text-gray-800 leading-snug"></p>
+                <div class="bg-white bg-opacity-70 rounded-2xl p-4 text-left mb-5 border-2 border-white">
+                    <p id="explanation-text" class="text-lg font-bold text-gray-800 leading-relaxed"></p>
                 </div>
                 <button onclick="nextQuestion()" class="btn-push w-full py-4 bg-gray-800 text-white rounded-2xl font-bold text-lg">次へすすむ</button>
             </div>
             <button onclick="abortQuiz()" class="w-full py-2 text-gray-400 font-bold text-sm">さいてんせずにトップへもどる</button>
         </div>
 
-        <div id="screen-result" class="hidden">
-            <div class="bg-white rounded-3xl p-8 shadow-xl text-center border-b-8 border-gray-200">
+        <div id="screen-result" class="hidden w-full">
+            <div class="bg-white rounded-3xl p-7 shadow-xl text-center border-b-8 border-gray-200 w-full">
                 <h2 class="text-2xl font-bold text-gray-600 mb-2">クイズ おわり！</h2>
                 <div class="text-7xl font-black text-orange-600 my-4">
                     <span id="final-score">0</span><span class="text-2xl ml-1 text-gray-400">点</span>
@@ -135,6 +136,7 @@
             osc.start(); osc.stop(now + 0.3);
         }
 
+        // クイズデータ: ansImg プロパティで解説用画像を指定可能
         const quizData = {
             beginner: [
                 { q: "1回の こうげきで、アウトが 何こ になったら こうたい？", c: ["3こ", "4こ"],
@@ -341,7 +343,7 @@
             document.getElementById('best-fielding').innerText = f;
             const total = bg + b + r + f;
             const rName = document.getElementById('rank-name'); const rDisp = document.getElementById('rank-display');
-            rDisp.className = "bg-white rounded-2xl px-6 py-2 shadow-lg border-4 rank-card inline-block ";
+            rDisp.className = "bg-white rounded-2xl px-4 py-1.5 shadow-lg border-4 rank-card shrink-0 text-center ";
             if (!currentUser) { rName.innerText = "---"; rDisp.classList.add("rank-rookie"); return; }
             
             if (total === 400) { rName.innerText = "👑 ルールマスター"; rDisp.classList.add("rank-master"); }
@@ -396,7 +398,7 @@
             data.c.forEach((choice, i) => {
                 const btn = document.createElement('button');
                 btn.className = "btn-push w-full py-4 px-5 bg-white border-2 border-blue-200 border-b-8 rounded-2xl text-lg font-bold text-blue-800 text-left flex items-center shadow-sm";
-                btn.innerHTML = `<span class="bg-blue-600 text-white w-7 h-7 rounded-full flex items-center justify-center mr-3 text-xs font-black">${i + 1}</span> ${choice}`;
+                btn.innerHTML = `<span class="bg-blue-600 text-white w-7 h-7 rounded-full flex items-center justify-center mr-3 text-xs font-black shrink-0">${i + 1}</span> <span>${choice}</span>`;
                 btn.onclick = () => checkAnswer(i); container.appendChild(btn);
             });
         }
@@ -405,7 +407,9 @@
             const data = currentSet[qIndex]; const isCorrect = (idx === data.a); playSound(isCorrect);
             const card = document.getElementById('feedback-card'); const icon = document.getElementById('result-icon'); const txt = document.getElementById('result-text');
             
+            // --- 解説画像の表示処理 ---
             const fbImgContainer = document.getElementById('feedback-image-container');
+            // 解説用画像(ansImg)がある場合はそれを、ない場合は問題用画像(img)を出す（問題画像もなければ非表示）
             const displayImg = data.ansImg || data.img; 
             
             if (displayImg) {
@@ -415,12 +419,13 @@
                 fbImgContainer.innerHTML = '';
                 fbImgContainer.classList.add('hidden');
             }
+            // ------------------------
 
             if (isCorrect) {
-                correctCount++; card.className = "bg-green-100 border-green-300 rounded-3xl p-8 shadow-2xl text-center border-b-8";
+                correctCount++; card.className = "bg-green-100 border-green-300 rounded-3xl p-6 shadow-2xl text-center border-b-8 w-full";
                 icon.innerHTML = "⭕️"; txt.innerText = "せいかい！"; txt.className = "text-3xl font-black mb-4 text-green-700";
             } else {
-                card.className = "bg-red-100 border-red-300 rounded-3xl p-8 shadow-2xl text-center border-b-8";
+                card.className = "bg-red-100 border-red-300 rounded-3xl p-6 shadow-2xl text-center border-b-8 w-full";
                 icon.innerHTML = "❌"; txt.innerText = "ざんねん！"; txt.className = "text-3xl font-black mb-4 text-red-700";
             }
             document.getElementById('explanation-text').innerText = data.e; showScreen('screen-feedback');
