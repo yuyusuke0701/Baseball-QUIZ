@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>野球イラストギャラリー</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  font-family: sans-serif;
+  background: #f3f5f8;
+  color: #222;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+#count {
+  color: #666;
+  font-size: 14px;
+}
+
+.search-area {
+  margin-bottom: 16px;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 16px;
+  background: white;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px #0001;
+  min-width: 0;
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: #fff;
+  display: block;
+  cursor: pointer;
+}
+
+.filename {
+  padding: 9px 5px;
+  font-size: 12px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  color: #444;
+}
+
+.copy {
+  display: block;
+  width: calc(100% - 12px);
+  margin: 0 6px 8px;
+  padding: 8px;
+  border: none;
+  border-radius: 7px;
+  background: #e8f0fe;
+  color: #2459a6;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.copy:active {
+  background: #cdddfb;
+}
+
+#message {
+  text-align: center;
+  padding: 30px 10px;
+  color: #666;
+  font-size: 14px;
+}
+
+#viewer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.92);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 15px;
+}
+
+#viewer img {
+  max-width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+}
+
+#viewerName {
+  color: white;
+  margin-top: 15px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+#close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  color: white;
+  font-size: 32px;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+@media (min-width: 600px) {
+  .gallery {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 1000px) {
+  .gallery {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>⚾ 野球イラストギャラリー</h1>
+  <div id="count">画像を読み込み中...</div>
+</header>
+
+<div class="search-area">
+  <input
+    type="search"
+    id="search"
+    placeholder="ファイル名で検索..."
+  >
+</div>
+
+<div class="gallery" id="gallery"></div>
+<div id="message"></div>
+
+<div id="viewer" onclick="closeViewer()">
+  <button id="close">×</button>
+  <img id="largeImage" src="" alt="">
+  <div id="viewerName"></div>
+</div>
+
+<script>
+const OWNER = "yuyusuke0701";
+const REPO = "Baseball-QUIZ";
+const BRANCH = "main";
+const FOLDER = "illust";
+
+let images = [];
+
+const gallery = document.getElementById("gallery");
+const search = document.getElementById("search");
+const count = document.getElementById("count");
+const message = document.getElementById("message");
+
+// GitHubから画像一覧を取得
+async function loadImages() {
+  try {
+    const api =
+      `https://api.github.com/repos/${OWNER}/${REPO}/contents/${FOLDER}?ref=${BRANCH}`;
+
+    const response = await fetch(api);
+
+    if (!response.ok) {
+      throw new Error("GitHubから画像を取得できませんでした");
+    }
+
+    const files = await response.json();
+
+    images = files
+      .filter(file =>
+        file.type === "file" &&
+        /\.(jpg|jpeg|png|webp|gif)$/i.test(file.name)
+      )
+      .map(file => ({
+        name: file.name,
+        url: file.download_url
+      }))
+      .sort((a, b) =>
+        a.name.localeCompare(b.name, undefined, {
+          numeric: true
+        })
+      );
+
+    displayImages();
+
+  } catch (error) {
+    count.textContent = "読み込みエラー";
+    message.textContent =
+      error.message + "。公開リポジトリか確認してください。";
+  }
+}
+
+// 画像一覧表示
+function displayImages() {
+  const keyword = search.value.toLowerCase();
+
+  const filtered = images.filter(img =>
+    img.name.toLowerCase().includes(keyword)
+  );
+
+  gallery.innerHTML = "";
+  count.textContent =
+    `${filtered.length} 枚表示 / 全 ${images.length} 枚`;
+
+  message.textContent =
+    filtered.length === 0 ? "画像が見つかりませんでした。" : "";
+
+  filtered.forEach(img => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const image = document.createElement("img");
+    image.src = img.url;
+    image.alt = img.name;
+    image.loading = "lazy";
+    image.onclick = () => openViewer(img);
+
+    const filename = document.createElement("div");
+    filename.className = "filename";
+    filename.textContent = img.name;
+
+    const copy = document.createElement("button");
+    copy.className = "copy";
+    copy.textContent = "📋 ファイル名をコピー";
+
+    copy.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(img.name);
+        copy.textContent = "コピーしました！";
+        setTimeout(() => {
+          copy.textContent = "📋 ファイル名をコピー";
+        }, 1200);
+      } catch {
+        copy.textContent = "コピーできませんでした";
+      }
+    };
+
+    card.append(image, filename, copy);
+    gallery.appendChild(card);
+  });
+}
+
+// 拡大表示
+function openViewer(img) {
+  document.getElementById("largeImage").src = img.url;
+  document.getElementById("viewerName").textContent = img.name;
+  document.getElementById("viewer").style.display = "flex";
+}
+
+function closeViewer() {
+  document.getElementById("viewer").style.display = "none";
+  document.getElementById("largeImage").src = "";
+}
+
+// 検索
+search.addEventListener("input", displayImages);
+
+// 拡大画面の画像を押しても閉じない
+document.getElementById("largeImage").onclick = e => {
+  e.stopPropagation();
+};
+
+document.getElementById("close").onclick = closeViewer;
+
+// ESCキーで閉じる
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeViewer();
+});
+
+// 起動
+loadImages();
+</script>
+
+</body>
+</html>
