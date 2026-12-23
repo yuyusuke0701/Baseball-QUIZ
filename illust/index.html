@@ -263,7 +263,7 @@ function displayImages() {
 
     copy.onclick = async () => {
       try {
-        await navigator.clipboard.writeText(img.name);
+        await navigator.clipboard.writeText("illust/" + img.name);
         copy.textContent = "コピーしました！";
         setTimeout(() => {
           copy.textContent = "📋 ファイル名をコピー";
