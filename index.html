@@ -53,7 +53,7 @@
                          <span class="flex-1 min-w-0">
                              <span class="block text-xl leading-tight">ビギナー</span>
                              <span class="block text-xs mt-0.5 opacity-90 font-bold">さいこう：<span id="best-beginner">0</span>点</span>
-                             <span id="grade-beginner" class="block text-xs mt-0.5 font-black">ユニ Lv.1</span>
+                             <span id="grade-beginner" class="block text-xs mt-0.5 font-black">Lv.1</span>
                          </span>
                          <img id="equip-beginner" src="illust/ユニ1.jpg" alt="ユニの称号イラスト" class="equip-img">
                     </button>
@@ -61,7 +61,7 @@
                          <span class="flex-1 min-w-0">
                              <span class="block text-xl leading-tight">だげき</span>
                              <span class="block text-xs mt-0.5 opacity-90 font-bold">さいこう：<span id="best-batting">0</span>点</span>
-                             <span id="grade-batting" class="block text-xs mt-0.5 font-black">バット Lv.1</span>
+                             <span id="grade-batting" class="block text-xs mt-0.5 font-black">Lv.1</span>
                          </span>
                          <img id="equip-batting" src="illust/バット1.jpg" alt="バットの称号イラスト" class="equip-img">
                     </button>
@@ -69,7 +69,7 @@
                          <span class="flex-1 min-w-0">
                              <span class="block text-xl leading-tight">そうるい</span>
                              <span class="block text-xs mt-0.5 opacity-90 font-bold">さいこう：<span id="best-running">0</span>点</span>
-                             <span id="grade-running" class="block text-xs mt-0.5 font-black">スパイク Lv.1</span>
+                             <span id="grade-running" class="block text-xs mt-0.5 font-black">Lv.1</span>
                          </span>
                          <img id="equip-running" src="illust/スパイク1.jpg" alt="スパイクの称号イラスト" class="equip-img">
                     </button>
@@ -77,7 +77,7 @@
                          <span class="flex-1 min-w-0">
                              <span class="block text-xl leading-tight">しゅび</span>
                              <span class="block text-xs mt-0.5 opacity-90 font-bold">さいこう：<span id="best-fielding">0</span>点</span>
-                             <span id="grade-fielding" class="block text-xs mt-0.5 font-black">グローブ Lv.1</span>
+                             <span id="grade-fielding" class="block text-xs mt-0.5 font-black">Lv.1</span>
                          </span>
                          <img id="equip-fielding" src="illust/グローブ1.jpg" alt="グローブの称号イラスト" class="equip-img">
                     </button>
@@ -438,7 +438,7 @@ beginner: [
             Object.entries(equipment).forEach(([cat, eq]) => {
                 const lv = eq.score === 100 ? 4 : eq.score >= 70 ? 3 : eq.score >= 40 ? 2 : 1;
                 document.getElementById(`equip-${cat}`).src = `illust/${eq.name}${lv}.jpg`;
-                document.getElementById(`grade-${cat}`).innerText = `${eq.name} Lv.${lv}`;
+                document.getElementById(`grade-${cat}`).innerText = `Lv.${lv}`;
             });
             const total = bg + b + r + f;
             const rName = document.getElementById('rank-name'); const rDisp = document.getElementById('rank-display');
