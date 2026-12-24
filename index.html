@@ -25,6 +25,8 @@
         
         select:disabled { background-color: #e5e7eb; color: #9ca3af; cursor: not-allowed; opacity: 0.7; }
         .q-image { width: auto; max-width: 100%; max-height: 210px; object-fit: contain; border-radius: 0.75rem; background: #f9fafb; }
+        .equip-wrap { position: relative; flex-shrink: 0; line-height: 0; }
+        .equip-lv { position: absolute; right: -6px; bottom: -6px; background: #9ca3af; color: #fff; font-size: 12px; font-weight: 900; line-height: 1; padding: 4px 8px; border-radius: 999px; border: 2px solid #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.25); letter-spacing: 0.03em; }
         .equip-img { width: 72px; height: 72px; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 0.9rem; background: #fff; border: 5px solid #9ca3af; box-shadow: 0 2px 6px rgba(0,0,0,0.18); flex-shrink: 0; }
     </style>
 </head>
@@ -53,33 +55,29 @@
                          <span class="flex-1 min-w-0">
                              <span class="block text-xl leading-tight">ビギナー</span>
                              <span class="block text-xs mt-0.5 opacity-90 font-bold">さいこう：<span id="best-beginner">0</span>点</span>
-                             <span id="grade-beginner" class="block text-xs mt-0.5 font-black">Lv.1</span>
                          </span>
-                         <img id="equip-beginner" src="illust/ユニ1.jpg" alt="ユニの称号イラスト" class="equip-img">
+                         <span class="equip-wrap"><img id="equip-beginner" src="illust/ユニ1.jpg" alt="ユニの称号イラスト" class="equip-img"><span id="grade-beginner" class="equip-lv">Lv.1</span></span>
                     </button>
                     <button onclick="initQuiz('batting')" class="btn-push w-full px-4 py-2.5 bg-orange-100 border-b-8 border-orange-300 text-orange-900 rounded-2xl font-bold uppercase tracking-widest flex items-center gap-3 text-left">
                          <span class="flex-1 min-w-0">
                              <span class="block text-xl leading-tight">だげき</span>
                              <span class="block text-xs mt-0.5 opacity-90 font-bold">さいこう：<span id="best-batting">0</span>点</span>
-                             <span id="grade-batting" class="block text-xs mt-0.5 font-black">Lv.1</span>
                          </span>
-                         <img id="equip-batting" src="illust/バット1.jpg" alt="バットの称号イラスト" class="equip-img">
+                         <span class="equip-wrap"><img id="equip-batting" src="illust/バット1.jpg" alt="バットの称号イラスト" class="equip-img"><span id="grade-batting" class="equip-lv">Lv.1</span></span>
                     </button>
                     <button onclick="initQuiz('running')" class="btn-push w-full px-4 py-2.5 bg-green-100 border-b-8 border-green-300 text-green-900 rounded-2xl font-bold uppercase tracking-widest flex items-center gap-3 text-left">
                          <span class="flex-1 min-w-0">
                              <span class="block text-xl leading-tight">そうるい</span>
                              <span class="block text-xs mt-0.5 opacity-90 font-bold">さいこう：<span id="best-running">0</span>点</span>
-                             <span id="grade-running" class="block text-xs mt-0.5 font-black">Lv.1</span>
                          </span>
-                         <img id="equip-running" src="illust/スパイク1.jpg" alt="スパイクの称号イラスト" class="equip-img">
+                         <span class="equip-wrap"><img id="equip-running" src="illust/スパイク1.jpg" alt="スパイクの称号イラスト" class="equip-img"><span id="grade-running" class="equip-lv">Lv.1</span></span>
                     </button>
                     <button onclick="initQuiz('fielding')" class="btn-push w-full px-4 py-2.5 bg-blue-100 border-b-8 border-blue-300 text-blue-900 rounded-2xl font-bold uppercase tracking-widest flex items-center gap-3 text-left">
                          <span class="flex-1 min-w-0">
                              <span class="block text-xl leading-tight">しゅび</span>
                              <span class="block text-xs mt-0.5 opacity-90 font-bold">さいこう：<span id="best-fielding">0</span>点</span>
-                             <span id="grade-fielding" class="block text-xs mt-0.5 font-black">Lv.1</span>
                          </span>
-                         <img id="equip-fielding" src="illust/グローブ1.jpg" alt="グローブの称号イラスト" class="equip-img">
+                         <span class="equip-wrap"><img id="equip-fielding" src="illust/グローブ1.jpg" alt="グローブの称号イラスト" class="equip-img"><span id="grade-fielding" class="equip-lv">Lv.1</span></span>
                     </button>
                 </div>
             </div>
@@ -442,6 +440,7 @@ beginner: [
                 // 枠の色でもグレードが分かるようにする(Lv.4は金色+光る)
                 const frameColors = { 1: '#9ca3af', 2: '#10b981', 3: '#3b82f6', 4: '#f59e0b' };
                 img.style.borderColor = frameColors[lv];
+                document.getElementById(`grade-${cat}`).style.background = frameColors[lv];
                 img.style.boxShadow = lv === 4 ? '0 0 14px 3px rgba(245,158,11,0.75)' : '0 2px 6px rgba(0,0,0,0.18)';
                 document.getElementById(`grade-${cat}`).innerText = `Lv.${lv}`;
             });
