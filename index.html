@@ -446,6 +446,8 @@ beginner: [
                 const badge = document.getElementById(`grade-${cat}`);
                 badge.style.background = frameColor;
                 badge.style.color = lv === 4 ? '#713f12' : '#fff';
+                // だげき(オレンジ地)は白抜き文字が読みやすいよう影で輪郭をつける
+                badge.style.textShadow = (cat === 'batting' && lv !== 4) ? '0 1px 2px rgba(124,45,18,0.65), 0 0 3px rgba(124,45,18,0.45)' : 'none';
                 img.style.boxShadow = lv === 4 ? '0 0 14px 3px rgba(255,215,0,0.85)'
                     : lv === 3 ? `0 0 12px 2px ${eq.color}`
                     : '0 2px 6px rgba(0,0,0,0.18)';
