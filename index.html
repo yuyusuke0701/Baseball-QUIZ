@@ -438,10 +438,12 @@ beginner: [
                 const img = document.getElementById(`equip-${cat}`);
                 img.src = `illust/${eq.name}${lv}.jpg`;
                 // 枠の色でもグレードが分かるようにする(Lv.4は金色+光る)
-                const frameColors = { 1: '#9ca3af', 2: '#10b981', 3: '#3b82f6', 4: '#f59e0b' };
+                const frameColors = { 1: '#9ca3af', 2: '#10b981', 3: '#3b82f6', 4: '#ffd700' };
                 img.style.borderColor = frameColors[lv];
-                document.getElementById(`grade-${cat}`).style.background = frameColors[lv];
-                img.style.boxShadow = lv === 4 ? '0 0 14px 3px rgba(245,158,11,0.75)' : '0 2px 6px rgba(0,0,0,0.18)';
+                const badge = document.getElementById(`grade-${cat}`);
+                badge.style.background = frameColors[lv];
+                badge.style.color = lv === 4 ? '#713f12' : '#fff';
+                img.style.boxShadow = lv === 4 ? '0 0 14px 3px rgba(255,215,0,0.85)' : '0 2px 6px rgba(0,0,0,0.18)';
                 document.getElementById(`grade-${cat}`).innerText = `Lv.${lv}`;
             });
             const total = bg + b + r + f;
