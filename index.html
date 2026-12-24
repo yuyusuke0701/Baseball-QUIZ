@@ -25,7 +25,7 @@
         
         select:disabled { background-color: #e5e7eb; color: #9ca3af; cursor: not-allowed; opacity: 0.7; }
         .q-image { width: auto; max-width: 100%; max-height: 210px; object-fit: contain; border-radius: 0.75rem; background: #f9fafb; }
-        .equip-img { width: 72px; height: 72px; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 0.9rem; background: #fff; border: 3px solid rgba(255,255,255,0.85); box-shadow: 0 2px 6px rgba(0,0,0,0.18); flex-shrink: 0; }
+        .equip-img { width: 72px; height: 72px; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 0.9rem; background: #fff; border: 5px solid #9ca3af; box-shadow: 0 2px 6px rgba(0,0,0,0.18); flex-shrink: 0; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col items-center py-3">
@@ -437,7 +437,12 @@ beginner: [
             };
             Object.entries(equipment).forEach(([cat, eq]) => {
                 const lv = eq.score === 100 ? 4 : eq.score >= 70 ? 3 : eq.score >= 40 ? 2 : 1;
-                document.getElementById(`equip-${cat}`).src = `illust/${eq.name}${lv}.jpg`;
+                const img = document.getElementById(`equip-${cat}`);
+                img.src = `illust/${eq.name}${lv}.jpg`;
+                // 枠の色でもグレードが分かるようにする(Lv.4は金色+光る)
+                const frameColors = { 1: '#9ca3af', 2: '#10b981', 3: '#3b82f6', 4: '#f59e0b' };
+                img.style.borderColor = frameColors[lv];
+                img.style.boxShadow = lv === 4 ? '0 0 14px 3px rgba(245,158,11,0.75)' : '0 2px 6px rgba(0,0,0,0.18)';
                 document.getElementById(`grade-${cat}`).innerText = `Lv.${lv}`;
             });
             const total = bg + b + r + f;
