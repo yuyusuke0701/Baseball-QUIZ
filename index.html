@@ -152,12 +152,18 @@
                     <div class="flex items-center justify-center gap-2">
                         <figure class="m-0">
                             <img id="levelup-img-old" src="" alt="" class="levelup-img opacity-80">
-                            <figcaption id="levelup-lv-old" class="text-base font-black text-gray-500 mt-1.5"></figcaption>
+                            <figcaption class="mt-1.5 leading-tight">
+                                <span id="levelup-lv-old" class="block text-base font-black text-gray-500"></span>
+                                <span id="levelup-title-old" class="block text-sm font-black text-gray-500 mt-0.5"></span>
+                            </figcaption>
                         </figure>
                         <span class="levelup-arrow text-5xl font-black text-orange-500 shrink-0">⇨</span>
                         <figure class="m-0">
                             <img id="levelup-img-new" src="" alt="" class="levelup-img levelup-img-new">
-                            <figcaption id="levelup-lv-new" class="text-base font-black text-orange-600 mt-1.5"></figcaption>
+                            <figcaption class="mt-1.5 leading-tight">
+                                <span id="levelup-lv-new" class="block text-base font-black text-orange-600"></span>
+                                <span id="levelup-title-new" class="block text-sm font-black text-orange-600 mt-0.5"></span>
+                            </figcaption>
                         </figure>
                     </div>
                 </div>
@@ -450,10 +456,14 @@ beginner: [
         // 道具の称号: カテゴリごとの最高得点で Lv.1〜Lv.4 にグレードアップ
         // Lv.1: 0〜39点 / Lv.2: 40〜69点 / Lv.3: 70〜99点 / Lv.4(金色): 100点のみ
         const EQUIPMENT = {
-            beginner: { name: 'ユニ', label: 'ビギナー', color: '#a855f7' },
-            batting: { name: 'バット', label: 'だげき', color: '#f97316' },
-            running: { name: 'スパイク', label: 'そうるい', color: '#22c55e' },
-            fielding: { name: 'グローブ', label: 'しゅび', color: '#3b82f6' }
+            beginner: { name: 'ユニ', label: 'ビギナー', color: '#a855f7',
+                titles: ['ジャージ', 'ユニフォーム', 'プロモデルのユニフォーム', 'ゴールデンユニフォーム'] },
+            batting: { name: 'バット', label: 'だげき', color: '#f97316',
+                titles: ['おもちゃのバット', '金属のバット', 'プロモデルのバット', 'ゴールデンバット'] },
+            running: { name: 'スパイク', label: 'そうるい', color: '#22c55e',
+                titles: ['マジックテープのくつ', 'スパイク', 'プロモデルのスパイク', 'ゴールデンスパイク'] },
+            fielding: { name: 'グローブ', label: 'しゅび', color: '#3b82f6',
+                titles: ['おもちゃのグローブ', '革のグローブ', 'プロモデルのグローブ', 'ゴールデングローブ'] }
         };
         function levelFromScore(score) {
             return score === 100 ? 4 : score >= 70 ? 3 : score >= 40 ? 2 : 1;
@@ -615,6 +625,8 @@ beginner: [
                         newImg.alt = `${eq.name} Lv.${newLv}のイラスト`;
                         document.getElementById('levelup-lv-old').innerText = `Lv.${oldLv}`;
                         document.getElementById('levelup-lv-new').innerText = `Lv.${newLv}`;
+                        document.getElementById('levelup-title-old').innerText = eq.titles[oldLv - 1];
+                        document.getElementById('levelup-title-new').innerText = eq.titles[newLv - 1];
                         // アニメーションを毎回最初から再生する
                         levelupBox.classList.remove('hidden');
                         levelupBox.style.animation = 'none';
