@@ -154,7 +154,7 @@
                             <img id="levelup-img-old" src="" alt="" class="levelup-img opacity-80">
                             <figcaption class="mt-1.5 leading-tight">
                                 <span id="levelup-lv-old" class="block text-base font-black text-gray-500"></span>
-                                <span id="levelup-title-old" class="block text-sm font-black text-gray-500 mt-0.5"></span>
+                                <span id="levelup-title-old" class="block text-sm font-black text-gray-500 mt-0.5" style="white-space:pre-line"></span>
                             </figcaption>
                         </figure>
                         <span class="levelup-arrow text-5xl font-black text-orange-500 shrink-0">⇨</span>
@@ -162,7 +162,7 @@
                             <img id="levelup-img-new" src="" alt="" class="levelup-img levelup-img-new">
                             <figcaption class="mt-1.5 leading-tight">
                                 <span id="levelup-lv-new" class="block text-base font-black text-orange-600"></span>
-                                <span id="levelup-title-new" class="block text-sm font-black text-orange-600 mt-0.5"></span>
+                                <span id="levelup-title-new" class="block text-sm font-black text-orange-600 mt-0.5" style="white-space:pre-line"></span>
                             </figcaption>
                         </figure>
                     </div>
@@ -457,13 +457,13 @@ beginner: [
         // Lv.1: 0〜39点 / Lv.2: 40〜69点 / Lv.3: 70〜99点 / Lv.4(金色): 100点のみ
         const EQUIPMENT = {
             beginner: { name: 'ユニ', label: 'ビギナー', color: '#a855f7',
-                titles: ['ジャージ', 'ユニフォーム', 'プロモデルのユニフォーム', 'ゴールデンユニフォーム'] },
+                titles: ['ジャージ', '練習着', 'ユニフォーム', 'ゴールデン\nユニフォーム'] },
             batting: { name: 'バット', label: 'だげき', color: '#f97316',
-                titles: ['おもちゃのバット', '金属のバット', 'プロモデルのバット', 'ゴールデンバット'] },
+                titles: ['おもちゃバット', '金ぞくバット', 'ビヨンドMAX', 'ゴールデン\nバット'] },
             running: { name: 'スパイク', label: 'そうるい', color: '#22c55e',
-                titles: ['マジックテープのくつ', 'スパイク', 'プロモデルのスパイク', 'ゴールデンスパイク'] },
+                titles: ['運動くつ', 'スパイク', 'プロモデル', 'ゴールデン\nスパイク'] },
             fielding: { name: 'グローブ', label: 'しゅび', color: '#3b82f6',
-                titles: ['おもちゃのグローブ', '革のグローブ', 'プロモデルのグローブ', 'ゴールデングローブ'] }
+                titles: ['おもちゃグローブ', '革グローブ', 'プロモデル', 'ゴールデン\nグローブ'] }
         };
         function levelFromScore(score) {
             return score === 100 ? 4 : score >= 70 ? 3 : score >= 40 ? 2 : 1;
@@ -616,7 +616,7 @@ beginner: [
                     if (newLv > oldLv) {
                         const eq = EQUIPMENT[currentCategory];
                         document.getElementById('levelup-category').innerText = `${eq.label}の ${eq.name}が`;
-                        document.getElementById('levelup-text').innerText = `Lv.${oldLv} ⇨ Lv.${newLv}に上がった！`;
+                        document.getElementById('levelup-text').innerHTML = `Lv.${oldLv}⇨Lv.${newLv}に<br>上がった！`;
                         const oldImg = document.getElementById('levelup-img-old');
                         const newImg = document.getElementById('levelup-img-new');
                         styleEquipmentImage(oldImg, currentCategory, oldLv);
