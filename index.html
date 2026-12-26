@@ -31,6 +31,18 @@
         .equip-gold { animation: equip-gold-pulse 2.4s ease-in-out infinite alternate; }
         @keyframes equip-gold-pulse { from { box-shadow: 0 0 8px 1px rgba(255,215,0,0.55); } to { box-shadow: 0 0 18px 5px rgba(255,215,0,0.95); } }
         .equip-img { width: 72px; height: 72px; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 0.9rem; background: #fff; border: 5px solid #9ca3af; box-shadow: 0 2px 6px rgba(0,0,0,0.18); flex-shrink: 0; }
+
+        /* レベルアップ演出（結果画面） */
+        .levelup-box { animation: levelup-pop 0.55s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+        @keyframes levelup-pop { from { transform: scale(0.75); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .levelup-img { width: 128px; height: 128px; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 1.1rem; background: #fff; border: 6px solid #9ca3af; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+        .levelup-img-new { animation: levelup-bounce 0.9s ease-in-out 0.35s 2; }
+        @keyframes levelup-bounce { 0%, 100% { transform: translateY(0) scale(1); } 40% { transform: translateY(-10px) scale(1.06); } }
+        .levelup-arrow { animation: levelup-arrow-slide 0.8s ease-in-out infinite alternate; }
+        @keyframes levelup-arrow-slide { from { transform: translateX(-3px); } to { transform: translateX(5px); } }
+        @media (prefers-reduced-motion: reduce) {
+            .levelup-box, .levelup-img-new, .levelup-arrow { animation: none; }
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col items-center py-3">
@@ -132,6 +144,28 @@
                 <h2 class="text-2xl font-bold text-gray-600 mb-2">クイズ おわり！</h2>
                 <div class="text-7xl font-black text-orange-600 my-4">
                     <span id="final-score">0</span><span class="text-2xl ml-1 text-gray-400">点</span>
+                </div>
+                <div id="levelup-box" class="levelup-box hidden bg-yellow-50 rounded-3xl px-3 py-4 mb-5 border-4 border-yellow-300 shadow-lg">
+                    <p class="text-base font-black text-yellow-600 tracking-widest">🎉 レベルアップ！ 🎉</p>
+                    <p id="levelup-category" class="text-sm font-bold text-gray-500 mt-1"></p>
+                    <p id="levelup-text" class="text-3xl font-black text-orange-600 my-2"></p>
+                    <div class="flex items-center justify-center gap-2">
+                        <figure class="m-0">
+                            <img id="levelup-img-old" src="" alt="" class="levelup-img opacity-80">
+                            <figcaption class="mt-1.5 leading-tight">
+                                <span id="levelup-lv-old" class="block text-base font-black text-gray-500"></span>
+                                <span id="levelup-title-old" class="block text-sm font-black text-gray-500 mt-0.5" style="white-space:pre-line"></span>
+                            </figcaption>
+                        </figure>
+                        <span class="levelup-arrow text-5xl font-black text-orange-500 shrink-0">⇨</span>
+                        <figure class="m-0">
+                            <img id="levelup-img-new" src="" alt="" class="levelup-img levelup-img-new">
+                            <figcaption class="mt-1.5 leading-tight">
+                                <span id="levelup-lv-new" class="block text-base font-black text-orange-600"></span>
+                                <span id="levelup-title-new" class="block text-sm font-black text-orange-600 mt-0.5" style="white-space:pre-line"></span>
+                            </figcaption>
+                        </figure>
+                    </div>
                 </div>
                 <div class="bg-orange-50 rounded-2xl p-4 mb-6 border-2 border-orange-200 italic">
                     <p id="final-comment" class="text-lg font-black text-orange-700"></p>
@@ -419,6 +453,34 @@ beginner: [
             refreshUserDropdown(); document.getElementById('user-select').value = currentUser; updateHighScoreAndRank();
         }
 
+        // 道具の称号: カテゴリごとの最高得点で Lv.1〜Lv.4 にグレードアップ
+        // Lv.1: 0〜39点 / Lv.2: 40〜69点 / Lv.3: 70〜99点 / Lv.4(金色): 100点のみ
+        const EQUIPMENT = {
+            beginner: { name: 'ユニ', label: 'ビギナー', color: '#a855f7',
+                titles: ['ジャージ', '練習着', 'ユニフォーム', 'ゴールデン\nユニフォーム'] },
+            batting: { name: 'バット', label: 'だげき', color: '#f97316',
+                titles: ['おもちゃバット', '金ぞくバット', 'ビヨンドMAX', 'ゴールデン\nバット'] },
+            running: { name: 'スパイク', label: 'そうるい', color: '#22c55e',
+                titles: ['運動くつ', 'スパイク', 'プロモデル', 'ゴールデン\nスパイク'] },
+            fielding: { name: 'グローブ', label: 'しゅび', color: '#3b82f6',
+                titles: ['おもちゃグローブ', '革グローブ', 'プロモデル', 'ゴールデン\nグローブ'] }
+        };
+        function levelFromScore(score) {
+            return score === 100 ? 4 : score >= 70 ? 3 : score >= 40 ? 2 : 1;
+        }
+        // 枠色: Lv.1灰色 / Lv.2帯の色 / Lv.3帯の色+光沢 / Lv.4金色(帯関係なし)
+        function equipmentFrameColor(cat, lv) {
+            return lv === 4 ? '#ffd700' : lv === 1 ? '#9ca3af' : EQUIPMENT[cat].color;
+        }
+        function styleEquipmentImage(img, cat, lv) {
+            img.src = `illust/${EQUIPMENT[cat].name}${lv}.jpg`;
+            img.style.borderColor = equipmentFrameColor(cat, lv);
+            img.style.boxShadow = lv === 4 ? '0 0 18px 5px rgba(255,215,0,0.9)'
+                : lv === 3 ? `0 0 14px 3px ${EQUIPMENT[cat].color}`
+                : '0 4px 12px rgba(0,0,0,0.2)';
+            img.classList.toggle('equip-gold', lv === 4);
+        }
+
         function updateHighScoreAndRank() {
             let bg = 0, b = 0, r = 0, f = 0;
             if (currentUser && allUsers[currentUser]) {
@@ -428,32 +490,18 @@ beginner: [
             document.getElementById('best-batting').innerText = b;
             document.getElementById('best-running').innerText = r;
             document.getElementById('best-fielding').innerText = f;
-            // 道具の称号: カテゴリごとの最高得点で Lv.1〜Lv.4 にグレードアップ
-            // Lv.1: 0〜39点 / Lv.2: 40〜69点 / Lv.3: 70〜99点 / Lv.4(金色): 100点のみ
-            const equipment = {
-                beginner: { name: 'ユニ', score: bg, color: '#a855f7' },
-                batting: { name: 'バット', score: b, color: '#f97316' },
-                running: { name: 'スパイク', score: r, color: '#22c55e' },
-                fielding: { name: 'グローブ', score: f, color: '#3b82f6' }
-            };
-            Object.entries(equipment).forEach(([cat, eq]) => {
-                const lv = eq.score === 100 ? 4 : eq.score >= 70 ? 3 : eq.score >= 40 ? 2 : 1;
+            const scores = { beginner: bg, batting: b, running: r, fielding: f };
+            Object.entries(scores).forEach(([cat, score]) => {
+                const lv = levelFromScore(score);
                 const img = document.getElementById(`equip-${cat}`);
-                img.src = `illust/${eq.name}${lv}.jpg`;
-                // 枠色: Lv.1灰色 / Lv.2帯の色 / Lv.3帯の色+光沢 / Lv.4金色(帯関係なし)
-                const frameColor = lv === 4 ? '#ffd700' : lv === 1 ? '#9ca3af' : eq.color;
-                img.style.borderColor = frameColor;
+                styleEquipmentImage(img, cat, lv);
                 const badge = document.getElementById(`grade-${cat}`);
-                badge.style.background = frameColor;
+                badge.style.background = equipmentFrameColor(cat, lv);
                 badge.style.color = lv === 4 ? '#713f12' : '#fff';
                 // だげき(オレンジ地)は白抜き文字が読みやすいよう影で輪郭をつける
                 badge.style.textShadow = (cat === 'batting' && lv !== 4) ? '0 1px 2px rgba(124,45,18,0.65), 0 0 3px rgba(124,45,18,0.45)' : 'none';
-                img.style.boxShadow = lv === 4 ? '0 0 14px 3px rgba(255,215,0,0.85)'
-                    : lv === 3 ? `0 0 12px 2px ${eq.color}`
-                    : '0 2px 6px rgba(0,0,0,0.18)';
-                img.classList.toggle('equip-gold', lv === 4);
                 img.parentElement.classList.toggle('equip-gloss', lv === 3);
-                document.getElementById(`grade-${cat}`).innerText = `Lv.${lv}`;
+                badge.innerText = `Lv.${lv}`;
             });
             const total = bg + b + r + f;
             const rName = document.getElementById('rank-name'); const rDisp = document.getElementById('rank-display');
@@ -557,9 +605,34 @@ beginner: [
                 else if (finalScore >= 80) commentEl.innerText = "すごい！次は満点をめざそう！";
                 else if (finalScore >= 50) commentEl.innerText = "おしかった！あと少しで合格だ！";
                 else commentEl.innerText = "どんまい！何度もやって覚えよう！";
+                // 最高得点が更新されて称号レベルが上がったら、結果画面で大きくお知らせする
+                const levelupBox = document.getElementById('levelup-box');
+                levelupBox.classList.add('hidden');
                 if (currentUser && allUsers[currentUser]) {
                     const lastBest = allUsers[currentUser][currentCategory] || 0;
+                    const oldLv = levelFromScore(lastBest);
+                    const newLv = levelFromScore(Math.max(lastBest, finalScore));
                     if (finalScore > lastBest) { allUsers[currentUser][currentCategory] = finalScore; saveAndRefresh(); }
+                    if (newLv > oldLv) {
+                        const eq = EQUIPMENT[currentCategory];
+                        document.getElementById('levelup-category').innerText = `${eq.label}の ${eq.name}が`;
+                        document.getElementById('levelup-text').innerHTML = `Lv.${oldLv}⇨Lv.${newLv}に<br>上がった！`;
+                        const oldImg = document.getElementById('levelup-img-old');
+                        const newImg = document.getElementById('levelup-img-new');
+                        styleEquipmentImage(oldImg, currentCategory, oldLv);
+                        styleEquipmentImage(newImg, currentCategory, newLv);
+                        oldImg.alt = `${eq.name} Lv.${oldLv}のイラスト`;
+                        newImg.alt = `${eq.name} Lv.${newLv}のイラスト`;
+                        document.getElementById('levelup-lv-old').innerText = `Lv.${oldLv}`;
+                        document.getElementById('levelup-lv-new').innerText = `Lv.${newLv}`;
+                        document.getElementById('levelup-title-old').innerText = eq.titles[oldLv - 1];
+                        document.getElementById('levelup-title-new').innerText = eq.titles[newLv - 1];
+                        // アニメーションを毎回最初から再生する
+                        levelupBox.classList.remove('hidden');
+                        levelupBox.style.animation = 'none';
+                        void levelupBox.offsetWidth;
+                        levelupBox.style.animation = '';
+                    }
                 }
                 showScreen('screen-result');
             }
