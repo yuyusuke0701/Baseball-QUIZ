@@ -58,6 +58,7 @@
                 <span class="text-[10px] font-bold text-gray-400 block leading-none uppercase">Player Rank</span>
                 <span id="rank-name" class="text-base font-black italic">---</span>
             </div>
+            <button id="sound-toggle" onclick="toggleSound()" aria-label="おとの オン・オフ" class="shrink-0 w-11 h-11 rounded-xl bg-white border-2 border-blue-200 shadow-sm text-xl flex items-center justify-center">🔊</button>
         </div>
     </header>
 
@@ -221,19 +222,57 @@
         new MutationObserver(queueFit).observe(document.getElementById('app-container'),
             { childList: true, subtree: true });
 
+        // --- おと ---
+        // 正解音・トップのBGM・クリア時の音楽。ブラウザの決まりで、音は最初のタップのあとから鳴らせる
+        const correctAudio = new Audio('sound/正解音.mp3');
+        correctAudio.preload = 'auto';
+        const bgmAudio = new Audio('sound/オープニングオーケストラ「夜明け」.mp3');
+        bgmAudio.loop = true; bgmAudio.volume = 0.35; bgmAudio.preload = 'none';
+        const clearAudio = new Audio('sound/ゲームクリアー！.mp3');
+        clearAudio.volume = 0.8; clearAudio.preload = 'metadata';
+        let soundOn = localStorage.getItem('bq_sound') !== 'off';
+        let userInteracted = false;
+
+        function updateSoundButton() {
+            document.getElementById('sound-toggle').innerText = soundOn ? '🔊' : '🔇';
+        }
+        function playAudio(audio) {
+            if (!soundOn) return;
+            audio.currentTime = 0;
+            const promise = audio.play();
+            if (promise) promise.catch(() => {});
+        }
+        function startBgm() {
+            if (!soundOn || !userInteracted) return;
+            if (document.getElementById('screen-top').classList.contains('hidden')) return;
+            if (!bgmAudio.paused) return;
+            const promise = bgmAudio.play();
+            if (promise) promise.catch(() => {});
+        }
+        function stopBgm() { bgmAudio.pause(); }
+        function toggleSound() {
+            soundOn = !soundOn;
+            localStorage.setItem('bq_sound', soundOn ? 'on' : 'off');
+            updateSoundButton();
+            if (soundOn) { userInteracted = true; startBgm(); }
+            else { stopBgm(); correctAudio.pause(); clearAudio.pause(); }
+        }
+        document.addEventListener('pointerdown', (event) => {
+            userInteracted = true;
+            // カテゴリを押してクイズが始まるタップでは、BGMを一瞬鳴らさない
+            if (!event.target.closest('[onclick^="initQuiz"]')) startBgm();
+        });
+        updateSoundButton();
+
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         function playSound(isCorrect) {
+            if (!soundOn) return;
+            if (isCorrect) { playAudio(correctAudio); return; }
             if (audioCtx.state === 'suspended') audioCtx.resume();
             const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
             osc.connect(gain); gain.connect(audioCtx.destination); const now = audioCtx.currentTime;
-            if (isCorrect) {
-                osc.type = 'sine'; osc.frequency.setValueAtTime(880, now);
-                osc.frequency.exponentialRampToValueAtTime(1320, now + 0.1);
-                gain.gain.setValueAtTime(0.1, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
-            } else {
-                osc.type = 'sawtooth'; osc.frequency.setValueAtTime(220, now);
-                gain.gain.setValueAtTime(0.1, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
-            }
+            osc.type = 'sawtooth'; osc.frequency.setValueAtTime(220, now);
+            gain.gain.setValueAtTime(0.1, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
             osc.start(); osc.stop(now + 0.3);
         }
 
@@ -528,6 +567,7 @@ beginner: [
         function showScreen(id) {
             ['screen-top', 'screen-quiz', 'screen-feedback', 'screen-result'].forEach(s => document.getElementById(s).classList.add('hidden'));
             document.getElementById(id).classList.remove('hidden');
+            if (id === 'screen-top') startBgm(); else stopBgm();
             queueFit();
         }
 
@@ -634,7 +674,7 @@ beginner: [
                         levelupBox.style.animation = '';
                     }
                 }
-                showScreen('screen-result');
+                showScreen('screen-result'); playAudio(clearAudio);
             }
         }
 
