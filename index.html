@@ -573,6 +573,7 @@ beginner: [
             ['screen-top', 'screen-quiz', 'screen-feedback', 'screen-result'].forEach(s => document.getElementById(s).classList.add('hidden'));
             document.getElementById(id).classList.remove('hidden');
             if (id === 'screen-top') startBgm(); else stopBgm();
+            if (id !== 'screen-result') { clearAudio.pause(); clearAudio.currentTime = 0; }
             queueFit();
         }
 
