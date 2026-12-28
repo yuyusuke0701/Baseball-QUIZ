@@ -281,15 +281,15 @@
             osc.start(); osc.stop(now + 0.3);
         }
 
-        // カテゴリを えらんだときの「ピロリーン」
+        // カテゴリを えらんだときの「ピコン」
         function playSelectSound() {
             if (!soundOn) return;
             if (audioCtx.state === 'suspended') audioCtx.resume();
-            const notes = [1046.5, 1318.5, 1568, 2093];
+            const notes = [1046.5, 1568];
             notes.forEach((freq, i) => {
                 const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
                 osc.connect(gain); gain.connect(audioCtx.destination);
-                const start = audioCtx.currentTime + i * 0.07;
+                const start = audioCtx.currentTime + i * 0.12;
                 osc.type = 'sine'; osc.frequency.setValueAtTime(freq, start);
                 gain.gain.setValueAtTime(0.12, start);
                 gain.gain.exponentialRampToValueAtTime(0.01, start + 0.35);
